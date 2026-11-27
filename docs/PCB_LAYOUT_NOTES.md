@@ -79,13 +79,31 @@ D9.1  (43.68,66.88)  OT_COLL      D9.2 (51.30,66.88)   OT_NEG
 7. **RELAY_CTRL**, **RELAY_K**, **RELAY_COM**, **RELAY_NO**: right column, short.
 8. **OT analog** (see the note below).
 
-## The one real compromise
+## Routing status and the blocker (measured, not guessed)
 
-The OpenTherm analog cluster is **split**: `D3`–`D9` are in the right column, while `U2`, `R5`,
-`R6`, `R7` sit in the left column. The six long nets (`OT_POS`, `OT_NEG`, `OT_BASE`, `OT_SENSE`,
-`OT_COLL`, `OT_OUT`) therefore cross the board under the `IRM-05-5`.
+The 230 V primary and the GND pour are routed and DRC-clean. A full signal-routing pass was
+attempted: connectivity reached **1 unconnected**, but DRC reported **15 same-layer crossings and
+8 shorts**, so it was reverted rather than shipped.
 
-Electrically this is harmless (1 kbit/s Manchester, mA currents, ≈ 40 mm of 0.4 mm track ≈ 0.3 Ω
-against 100 Ω of sense resistance). It is a **readability** compromise, not a functional one.
-If it ever needs to be tightened, the fix is to move `U2`/`R5`/`R6`/`R7` into the right column and
-push `J4` and `R3` into the left column.
+Root cause is the **split OpenTherm cluster**:
+
+- `D3`–`D9` sit in the right column (x 43–52), `U2`/`R5`/`R6`/`R7` in the left column (x 0–9).
+- Five nets therefore have to traverse the whole bottom-left quadrant: `OT_POS`, `OT_NEG`,
+  `OT_BASE`, `OT_SENSE`, `OT_COLL`.
+- That quadrant has only two usable lanes (`x ≈ 11` and `x ≈ 14.2–15.6`) because `J4`'s 1.7 mm pads
+  block x 12.0–13.7 on **both** layers, and the bottom edge is occupied by `D1`, `U1`, `Q2`.
+- Two layers × two lanes is not enough for five nets, hence the crossings.
+
+### Fix (next placement pass)
+
+Compact the analog stage instead of routing around the split:
+
+1. Move `U2`, `R5`, `R6`, `R7`, `R3` into the **right column**, continuing the `D3`–`D9` stack
+   downward. They are 9.77 mm wide, so one per row at 4 mm pitch needs ~20 mm — the column has it
+   if `U1`/`Q2` stay in the bottom strip.
+2. Move `J4` into the **left column**, where it only carries `+5V`, `GND`, `RELAY_CTRL`, `OT_IN`,
+   `OT_OUT` — all of which already live on that side.
+3. Re-route: every OT net then becomes a ≤ 10 mm stub, and the five long crossings disappear.
+
+The generator scripts are deterministic (`build_board.py` rebuilds the whole board from the empty
+template), so this is a repeatable change, not a manual edit.
