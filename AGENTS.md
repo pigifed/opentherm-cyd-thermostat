@@ -30,7 +30,10 @@ The thermostat consists of two distinct modules housed in a custom 3D-printed wa
 - **ZERO SMD COMPONENTS**: The rear carrier PCB (`hardware/kicad/`) must use **100% Through-Hole (THT)** footprints exclusively.
 - **Manufacturing & Assembly Model**: We order **bare PCBs only** from JLCPCB (no SMD PCBA, no stencil). All components listed in [`BOM.csv`](BOM.csv) are hand-soldered by the user:
   - Optocouplers: `PC817C` in **DIP-4** package.
-  - Transistors / MOSFETs: `2N7000`, `2N3904`, `2N3906` in **TO-92** package.
+  - Transistors / MOSFETs: `2N7000`, `2N3904`, `2N3906` in **TO-92** package. KiCad symbols are
+    **E-B-C** (pin 1 = E) and match `TO-92_Inline` at 1.27 mm pitch — never substitute a
+    `BC547`/`BC557` (C-B-E). The `2N3904` is intentionally unused (the validated OpenTherm master
+    stage has no NPN); it stays a spare.
   - Diodes & Zeners: `1N5819` (DO-41), `1N4148` (DO-35), Zener diodes (`4.3V`, `4.7V`, `15V` in DO-35 / DO-41).
   - Passives: 1/4W axial THT resistors and radial THT capacitors.
   - Power & Relay Modules: `IRM-05-5` (THT), `B0524S-1WR3` (SIP-4 THT), `G5LE-1-DC5` (THT), radial T1A fuse (`F1`), radial 275VAC MOV (`07D471K`, `RV1`).

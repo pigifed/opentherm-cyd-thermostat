@@ -412,7 +412,15 @@ for the SHT40 breakout.
 1. **RX optocoupler is open-collector** (`U2` emitter→`GND`, collector→`GPIO14`, internal pull-up),
    because the board has no 3.3 V rail. Result: `OT_IN` is **inverted** — LOW = boiler `Ihigh`.
    *Alternative if a 3.3 V rail is ever added: revert to the reference's non-inverting wiring.*
-2. **`2N3904` unused.** Present in the BOM set; no function in this stage.
-3. **`PS2`/`JP1`/`R10` are a bench slave emulator only**, never in the boiler path.
-4. **Relay pinout as used**: `K1` pins 2–5 coil, 1 COM, 3 NO, 4 NC — verify with an ohmmeter before
+2. **`2N3904` intentionally unused.** The validated master stage contains **no NPN** — only the
+   `2N3906` PNP shunt, two optos, the bridge and three Zeners — so there is nothing to substitute;
+   it stays a BOM spare (DNP). Do not add an NPN current-sense stage "to use the part": the
+   reference senses across `R7` (100 Ω) and lets the opto LED set the ~12 mA threshold.
+3. **TO-92 pin order (verified 2026-11-27).** KiCad `Transistor_BJT:2N3904`/`2N3906` extend
+   `Q_*_EBC` (**pin 1 = E, 2 = B, 3 = C**) and `Package_TO_SOT_THT:TO-92_Inline` pads 1/2/3 sit at
+   0 / 1.27 / 2.54 mm — symbol and footprint agree, at **1.27 mm** pitch (middle lead must be
+   straightened, or switch to the staggered `TO-92` footprint). A `BC547`/`BC557` (C-B-E) must
+   never be substituted without swapping both symbol and footprint.
+4. **`PS2`/`JP1`/`R10` are a bench slave emulator only**, never in the boiler path.
+5. **Relay pinout as used**: `K1` pins 2–5 coil, 1 COM, 3 NO, 4 NC — verify with an ohmmeter before
    assembly, since a reversed COM/NC assignment would energise the boiler contact at rest.

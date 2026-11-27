@@ -13481,6 +13481,15 @@
 		)
 		(uuid "2ab0dd03-efb5-45c3-9dd6-71416366043f")
 	)
+	(text "No NPN transistor in this stage: the validated OT-Thing master uses only the\n2N3906 PNP shunt. 2N3904 is a BOM spare (DNP) - do not add an unvalidated\nNPN current-sense stage. TO-92 pin order here is E-B-C (pin 1 = E)."
+		(exclude_from_sim no)
+		(at 150 270 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "04372de7-b2d8-4b1b-96db-6963e9638d8b")
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
