@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "carrier_local")(type "KiCad")(uri "${KIPRJMOD}/lib/B0524S-1WR3.kicad_sym")(options "")(descr "Project-local symbols for the thermostat carrier PCB"))
+)

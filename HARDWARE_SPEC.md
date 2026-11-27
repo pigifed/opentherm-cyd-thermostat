@@ -1,5 +1,21 @@
 # Smart Thermostat Dual-Mode (Relay + OpenTherm) — Hardware & Mechanical Spec (Freenove 4.0" FNK0104S)
 
+> **Document status — superseded draft (2026-11-27).**
+> This spec was drafted with an LLM chat that had **no access to the actual datasheets or
+> reference designs**, purely to give the project a starting shape. It is retained for the
+> mechanical/power intent only. Where it disagrees with
+> [`docs/REFERENCE_ANALYSIS.md`](docs/REFERENCE_ANALYSIS.md), **the analysis document wins**,
+> and [`AGENTS.md`](AGENTS.md) holds the enforceable invariants.
+> Known corrections already identified:
+> - OpenTherm signal roles were inverted (§4): the **boiler** is the current source
+>   (17–23 mA / 5–9 mA) and the **thermostat** modulates **voltage** (15–18 V / ≤7 V) while
+>   sensing current. See analysis §3.1.
+> - The `B0524S-1WR3` is **not** the OpenTherm supply (§4 note). It is a bench-emulator option
+>   behind an open-by-default jumper; the boiler powers the bus. See analysis §3.1.
+> - Expansion connector split (§2/§4): `P2` (UART) carries 5 V/GND, `P3` (Extended IO) carries
+>   only `GPIO2`/`GPIO3`/`GPIO14`/`GPIO21` with **no** power pins, `P4` (I2C) carries 3.3 V/GND
+>   plus `GPIO15`/`GPIO16`. Two 4-pin cables are therefore required, not one.
+
 ## 1. Architecture Overview
 Two-board wall-mounted smart thermostat / Home Assistant mini-dashboard:
 - **Front Module (Off-the-shelf)**: **Freenove ESP32-S3 CYD 4.0" (`FNK0104S`)** — 320×480 IPS (`ST7796` SPI), capacitive touch (`FT6336` I2C), ESP32-S3 (16MB Flash / 8MB Octal PSRAM), USB-C, audio (`ES8311`). Runs ESPHome + LVGL with 0% PWM standby and wake-on-touch.

@@ -263,9 +263,13 @@ Rails: `OT_POS` = bridge positive, `OT_NEG` = bridge negative (isolated OT side)
 2. **The idle state is `Vlow`,** so firmware must hold `OT_OUT` HIGH whenever it is not sending.
    `GPIO21` is not an ESP32-S3 strapping pin, but it is floating until ESPHome configures it —
    configure it as an output **high** in the first boot step.
-3. **RX is non-inverting** (into the GPIO): `U_RX` conduction pulls `OT_IN` (GPIO14) HIGH via the
-   3.3 V collector rail, and the LED conducts only when the boiler's current exceeds the ~12 mA
-   threshold. So **`OT_IN` HIGH = boiler `Ihigh` (17–23 mA), LOW = `Ilow` (5–9 mA)**.
+3. **RX polarity depends on the rail available.** The reference puts `U_RX`'s collector on a 3.3 V
+   rail and its emitter on the GPIO with a pull-down (non-inverting, `OT_IN` HIGH = `Ihigh`). That
+   needs a 3.3 V rail, which this board does not have (5 V only; the Freenove's 3.3 V on `P4` is not
+   wired here). **Implemented instead (see `hardware/kicad/carrier_pcb.kicad_sch`): open-collector** —
+   emitter to `GND`, collector to `OT_IN` (`GPIO14`), relying on the ESP32-S3 **internal pull-up**.
+   No 5 V can reach the pin, and the logic is **inverted**: **`OT_IN` LOW = boiler `Ihigh`**.
+   ESPHome must set `GPIO14` to `INPUT_PULLUP`.
 4. Both lines are `PC817C`-isolated from the SELV side; the OT side shares no net with `GND`.
 
 #### C. THT part substitution (identical electrical behaviour, `BOM.csv` parts only)
@@ -350,3 +354,65 @@ bridge.
    1000 bit/s Manchester and confirm (a) the bus does not collapse below `Vlow` while idle,
    (b) `OT_IN` shows clean 1 ms transitions, (c) the boiler answers a status request within
    20–800 ms.
+
+---
+
+## 5. Implemented Carrier Schematic (`hardware/kicad/carrier_pcb.kicad_sch`)
+
+First draft created 2026-11-27. Status: **connectivity verified against the exported netlist and
+`kicad-cli sch erc` returns 0 violations**; the OpenTherm cluster still needs a hand-layout pass
+(the auto-router produced crossings).
+
+### 5.1 Interconnect header `J4` (2.54 mm, 1×6) and its cable mapping
+
+| `J4` pin | Net | Connect to `FNK0104S` |
+|---|---|---|
+| 1 | `+5V` | `P2` (UART) pin 1 — `5V` (after `D1` anti-backfeed Schottky) |
+| 2 | `GND` | `P2` (UART) pin 2 |
+| 3 | `RELAY_CTRL` | `P3` (Extended IO) pin 1 — `GPIO2` |
+| 4 | `OT_IN` | `P3` pin 3 — `GPIO14` |
+| 5 | `OT_OUT` | `P3` pin 4 — `GPIO21` |
+| 6 | `GND` | second return, same `P2` pin 2 |
+
+`P3` pin 2 (`GPIO3`, JTAG strapping) is **left unconnected at both ends**. `P4` (I2C) stays reserved
+for the SHT40 breakout.
+
+### 5.2 Verified netlist (from `kicad-cli sch export netlist`)
+
+| Net | Pins |
+|---|---|
+| `AC_L_IN` | `J1.1`, `F1.1` |
+| `AC_L` | `F1.2`, `RV1.1`, `PS1.2` |
+| `AC_N` | `J1.2`, `RV1.2`, `PS1.1` |
+| `+5V_RAW` | `PS1.4`, `D1.2`, `C1.1` |
+| `+5V` | `D1.1`, `C2.1`, `D2.1`, `J4.1`, `K1.2`, `PS2.2` |
+| `GND` | `PS1.3`, `C1.2`, `C2.2`, `Q1.2`, `R1.2`, `J4.2`, `J4.6`, `U1.2`, `U2.3`, `PS2.1` |
+| `RELAY_CTRL` | `J4.3`, `Q1.1`, `R1.1` |
+| `RELAY_K` | `K1.5`, `Q1.3`, `D2.2` |
+| `RELAY_COM` | `J2.1`, `K1.1` |
+| `RELAY_NO` | `J2.2`, `K1.3` |
+| `OT_A` | `J3.1`, `D3.2`, `D5.1`, `R10.2` |
+| `OT_B` | `J3.2`, `D4.2`, `D6.1`, `PS2.3` |
+| `OT_POS` | `D3.1`, `D4.1`, `Q2.2`, `R5.1` |
+| `OT_NEG` | `D5.2`, `D6.2`, `D7.2`, `D8.2`, `D9.2`, `R7.2`, `U2.2` |
+| `OT_BASE` | `Q2.1`, `R5.2`, `D7.1`, `U1.4` |
+| `OT_TX_REF` | `U1.3`, `D8.1` |
+| `OT_COLL` | `Q2.3`, `D9.1`, `R6.1` |
+| `OT_SENSE` | `R6.2`, `R7.1`, `U2.1` |
+| `OT_TX_LED` | `R3.2`, `U1.1` |
+| `OT_OUT` | `J4.5`, `R3.1` |
+| `OT_IN` | `J4.4`, `U2.4` |
+| `+24V_TEST` | `PS2.4`, `JP1.1` |
+| `OT_BENCH` | `JP1.2`, `R10.1` |
+
+`K1.4` (NC contact) is intentionally unused and carries a no-connect marker.
+
+### 5.3 Deviations from the reference, and why
+
+1. **RX optocoupler is open-collector** (`U2` emitter→`GND`, collector→`GPIO14`, internal pull-up),
+   because the board has no 3.3 V rail. Result: `OT_IN` is **inverted** — LOW = boiler `Ihigh`.
+   *Alternative if a 3.3 V rail is ever added: revert to the reference's non-inverting wiring.*
+2. **`2N3904` unused.** Present in the BOM set; no function in this stage.
+3. **`PS2`/`JP1`/`R10` are a bench slave emulator only**, never in the boiler path.
+4. **Relay pinout as used**: `K1` pins 2–5 coil, 1 COM, 3 NO, 4 NC — verify with an ohmmeter before
+   assembly, since a reversed COM/NC assignment would energise the boiler contact at rest.

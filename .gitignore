@@ -46,3 +46,7 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# KiCad MCP / tooling artefacts
+hardware/kicad/.kicad-mcp/
+hardware/kicad/output/
