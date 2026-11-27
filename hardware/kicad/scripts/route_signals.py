@@ -26,7 +26,7 @@ VIA_DRILL = 0.4    # via drill, mm
 EDGE_CLEAR = 0.5   # copper-to-board-edge, mm
 VIA_COST = 6.0     # mm equivalent - keeps vias rare
 
-AC_ZONE = (0.0, 0.0, 36.0, 24.0)   # 230 V primary: no SELV copper
+AC_ZONE = (0.0, 0.0, 34.5, 24.0)   # 230 V primary: no SELV copper
 
 # Relay dry contacts: the contact side can sit at the boiler thermostat
 # potential, so the SELV nets keep a separation band around it.
@@ -62,11 +62,11 @@ ORDER = [
     ("OT_A", W_SIG),
     ("OT_B", W_SIG),
     ("RELAY_CTRL", W_SIG),
+    ("OT_OUT", W_SIG),
+    ("OT_TX_LED", W_SIG),
+    ("OT_IN", W_SIG),
     ("+5V_RAW", W_PWR),
     ("+5V", W_PWR),
-    ("OT_IN", W_SIG),
-    ("OT_TX_LED", W_SIG),
-    ("OT_OUT", W_SIG),
 ]
 
 WIDTHS = (W_SIG, W_PWR)
@@ -347,14 +347,18 @@ class Router:
                 paint_iso_rrect(self.iso_set[l], self.iso_allow[l], cx, cy,
                                 hx, hy, rr, rad, allow)
 
-        ot_mask = 0
-        for n in OT_BUS_NETS:
-            if n in self.bit:
-                ot_mask |= self.bit[n]
-        selv_mask = (ALL ^ ot_mask)
+        self.iso_mask = 0
         for n in ISO_NETS:
             if n in self.bit:
-                selv_mask &= ~self.bit[n]
+                self.iso_mask |= self.bit[n]
+        self.ot_mask = 0
+        for n in OT_BUS_NETS:
+            if n in self.bit:
+                self.ot_mask |= self.bit[n]
+        self.selv_mask = (ALL ^ self.ot_mask) & ~self.iso_mask
+        iso_mask = self.iso_mask
+        ot_mask = self.ot_mask
+        selv_mask = self.selv_mask
 
         for fp in self.fps:
             rot = fp.GetOrientationDegrees() % 180.0
@@ -362,37 +366,48 @@ class Router:
             for p in fp.Pads():
                 n = norm(p.GetNetname())
                 if n in ISO_NETS:
-                    add_pad(p, rot, self.bit[n], ISO_MM)
+                    add_pad(p, rot, iso_mask, ISO_MM)
                 elif ref == "K1" and p.GetNumber() == "4":
                     # NC: internally bonded to COM while the relay is released
                     add_pad(p, rot, ISO_NONE, ISO_MM)
                 elif n in OT_BUS_NETS:
-                    # Keep SELV tracks >= OT_PAD_ISO_MM away from OT bus pads
+                    # Keep SELV and Relay Contact tracks away from OT bus pads
                     add_pad(p, rot, ot_mask, OT_PAD_ISO_MM)
+                    add_pad(p, rot, ALL ^ iso_mask, ISO_MM)
                 elif n and not n.startswith("AC_"):
-                    # Keep OT bus tracks away from SELV pads; K1.5/D2/R1 sit next to
-                    # the corridor that OT_A/OT_B must traverse
-                    rad = 0.6 if ref in ("K1", "D2", "R1") else OT_PAD_ISO_MM
+                    # Keep Relay Contact tracks >= ISO_MM away from SELV pads (e.g. K1.2, K1.5)
+                    add_pad(p, rot, ALL ^ iso_mask, ISO_MM)
+                    # Keep OT bus tracks away from SELV pads
+                    rad = 1.5 if ref == "K1" else 2.5
                     add_pad(p, rot, selv_mask, rad)
 
         # Also block SELV tracks from entering the OpenTherm analog region
         for j in range(NY):
             y = (j + 0.5) * G
             base = j * NX
-            if y < 45.8:
+            if y < 44.5:
                 if y >= 25.0:
-                    # Keep OT_A / OT_B in the right-hand corridor (x >= 46.0)
+                    # Keep OT_A / OT_B in the right-hand corridor (x >= 50.8)
+                    # and keep RELAY_K / SELV out of x >= 50.8 for 32.5 <= y < 44.5
                     for i in range(NX):
-                        if (i + 0.5) * G < 46.0:
-                            k = base + i
+                        x = (i + 0.5) * G
+                        k = base + i
+                        if x < 50.8:
                             for l in range(2):
                                 if self.iso_set[l][k]:
                                     self.iso_allow[l][k] &= ~ot_mask
                                 else:
                                     self.iso_set[l][k] = 1
                                     self.iso_allow[l][k] = ALL ^ ot_mask
+                        elif y >= 32.5:
+                            for l in range(2):
+                                if self.iso_set[l][k]:
+                                    self.iso_allow[l][k] &= ot_mask | iso_mask
+                                else:
+                                    self.iso_set[l][k] = 1
+                                    self.iso_allow[l][k] = ot_mask | iso_mask
                 continue
-            xmin = 41.5 if y < 56.5 else (46.8 if y < 63.6 else 36.8)
+            xmin = 37.5
             for i in range(NX):
                 if (i + 0.5) * G >= xmin:
                     k = base + i
@@ -412,10 +427,13 @@ class Router:
                             self.iso_set[l][k] = 1
                             self.iso_allow[l][k] = ALL ^ ot_mask
 
-    def paint_iso_new(self, segs, allow):
+    def paint_iso_new(self, segs, allow, rad=ISO_MM):
         for (l, x1, y1, x2, y2) in segs:
             paint_iso_capsule(self.iso_set[l], self.iso_allow[l],
-                              x1, y1, x2, y2, ISO_MM, allow)
+                              x1, y1, x2, y2, rad, allow)
+            for ll in range(2):
+                paint_capsule(self.viamask[ll], x1, y1, x2, y2,
+                              rad + VIA_D / 2 + MARGIN, ALL ^ allow)
 
     def astar(self, width, sources, ti, tj, allow):
         m = self.mask[width]
@@ -583,7 +601,9 @@ class Router:
         b = self.bit[name]
         hw = width / 2.0
         if name in ISO_NETS:
-            self.paint_iso_new(segs, b)
+            self.paint_iso_new(segs, self.iso_mask, ISO_MM)
+        elif name == "RELAY_K":
+            self.paint_iso_new(segs, self.selv_mask, 1.5)
         for (l, x1, y1, x2, y2) in segs:
             for w in WIDTHS:
                 paint_capsule(self.mask[w][l], x1, y1, x2, y2,

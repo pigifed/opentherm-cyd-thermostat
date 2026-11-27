@@ -14,37 +14,37 @@ FPLIB_ROOT = "/usr/share/kicad/footprints"
 
 # ref: (x, y, rot)
 PLACE = {
-    "PS1":  (30.00, 17.00, 270),
+    "PS1":  (21.00, 17.00, 270),
     "J1":   (3.60, 6.00, 0),
-    "F1":   (15.20, 7.80, 0),
-    "RV1":  (24.30, 8.50, 0),
+    "F1":   (14.90, 7.80, 0),
+    "RV1":  (23.80, 8.50, 0),
     "J2":   (39.07, 6.00, 0),
     "J3":   (52.07, 6.00, 0),
     "K1":   (51.12, 16.07, 0),
-    "Q1":   (44.09, 39.86, 0),
-    "D2":   (50.18, 38.38, 0),
-    "R1":   (50.18, 42.12, 0),
-    # OpenTherm analog block: one compact column under the relay
-    "D3":   (43.50, 54.70, 90),
-    "D4":   (47.10, 54.70, 90),
-    "D5":   (50.70, 54.70, 90),
-    "D6":   (54.30, 54.70, 90),
-    "D7":   (57.90, 54.70, 90),
-    "U1":   (43.00, 58.50, 0),
+    "D2":   (36.50, 38.00, 0),
+    "Q1":   (39.00, 42.10, 0),
+    "R1":   (35.00, 42.00, 270),
+    # OpenTherm analog block: aligned U1/U2 barrier at x=33.65..41.27, axial stage at x=43.70..58.10 (3.60 mm pitch)
+    "D3":   (43.70, 54.70, 90),
+    "D4":   (47.30, 54.70, 90),
+    "D5":   (50.90, 54.70, 90),
+    "D6":   (54.50, 54.70, 90),
+    "D7":   (58.10, 54.70, 90),
+    "U1":   (33.65, 58.50, 0),
     "Q2":   (56.50, 58.50, 0),
-    "D8":   (43.50, 72.70, 90),
-    "D9":   (47.10, 72.70, 90),
-    "R5":   (50.70, 72.70, 90),
-    "R6":   (54.30, 72.70, 90),
-    "R7":   (57.90, 72.70, 90),
-    "U2":   (40.62, 68.54, 180),
-    # 5 V output parts
-    "D1":   (17.62, 71.83, 90),
-    "C1":   (21.86, 63.07, 0),
-    "C2":   (27.57, 61.82, 0),
-    # MCU connector and TX LED resistor
-    "J4":   (12.89, 37.90, 0),
-    "R3":   (12.89, 54.00, 270),
+    "D8":   (43.70, 72.70, 90),
+    "D9":   (47.30, 72.70, 90),
+    "R5":   (50.90, 72.70, 90),
+    "R6":   (54.50, 72.70, 90),
+    "R7":   (58.10, 72.70, 90),
+    "U2":   (41.27, 68.54, 180),
+    # 5 V output parts (shifted left under PS1's DC pins at x=10.25 / 18.25)
+    "D1":   (12.00, 71.83, 90),
+    "C1":   (17.00, 63.07, 0),
+    "C2":   (23.00, 61.82, 0),
+    # MCU connector and TX LED resistor (shifted left into former H2/H4 column)
+    "J4":   (3.80, 36.00, 0),
+    "R3":   (3.80, 53.00, 270),
 }
 
 FPLIB = {
@@ -101,6 +101,10 @@ def v(x, y):
 
 
 def main():
+    raw = open(BOARD).read()
+    cuts = [i for tag in ("\n\t(net ", "\n\t(footprint ") if (i := raw.find(tag)) != -1]
+    if cuts:
+        open(BOARD, "w").write(raw[:min(cuts)] + '\n\t(net 0 "")\n)\n')
     board = pcbnew.LoadBoard(BOARD)
 
     # ---- nets ----
@@ -131,18 +135,14 @@ def main():
             fp.SetPosition(v(x, y))
             fp.SetOrientationDegrees(rot)
 
-    # ---- mounting holes ----
-    for n, (hx, hy) in enumerate([(33.2, 4.0), (4.0, 46.0), (4.0, 68.5), (8.0, 58.0), (28.0, 71.5)]):
+    # ---- mounting holes (3-point tripod: top-center, bottom-left, bottom-center) ----
+    for n, (hx, hy) in enumerate([(33.0, 4.0), (4.0, 68.5), (25.0, 71.5)]):
         fp = pcbnew.FootprintLoad(f"{FPLIB_ROOT}/MountingHole.pretty",
                                   "MountingHole_2.5mm")
         fp.SetReference(f"H{n+1}")
         fp.SetValue("M2.5")
         fp.SetPosition(v(hx, hy))
         board.Add(fp)
-        if False:
-            fp.Flip(fp.GetPosition(), False)
-            fp.SetPosition(v(x, y))
-            fp.SetOrientationDegrees(rot)
 
     # ---- board outline: single closed contour incl. the isolation notch ----
     def seg(x1, y1, x2, y2):
@@ -206,16 +206,16 @@ def main():
         t.SetNet(_ni(netname))
         board.Add(t)
 
-    trk("/AC_L_IN", 3.60, 6.00, 3.60, 11.50)     # below J1, >= 3.38 mm from J1.2
-    trk("/AC_L_IN", 3.60, 11.50, 13.20, 11.50)
-    trk("/AC_L_IN", 13.20, 11.50, 15.20, 9.50)
-    trk("/AC_L_IN", 15.20, 9.50, 15.20, 7.80)
-    trk("AC_L", 20.28, 7.81, 24.30, 8.50)
-    trk("AC_L", 20.28, 7.81, 20.28, 15.97)
-    trk("AC_L", 20.28, 15.97, 19.25, 17.00)
-    for seg in ((8.68, 6.00, 8.68, 2.20), (8.68, 2.20, 27.80, 2.20),
-                (27.80, 2.20, 29.30, 3.70), (29.30, 3.70, 29.30, 9.80),
-                (29.30, 9.80, 30.00, 10.50), (30.00, 10.50, 30.00, 17.00)):
+    trk("/AC_L_IN", 3.60, 6.00, 3.60, 11.50)     # below J1, >= 3.80 mm from J1.2
+    trk("/AC_L_IN", 3.60, 11.50, 11.20, 11.50)
+    trk("/AC_L_IN", 11.20, 11.50, 14.90, 7.80)
+    trk("AC_L", 19.98, 7.80, 23.80, 8.50)
+    trk("AC_L", 19.98, 7.80, 19.98, 10.20)
+    trk("AC_L", 19.98, 10.20, 13.18, 17.00)
+    trk("AC_L", 13.18, 17.00, 10.25, 17.00)
+    for seg in ((8.68, 6.00, 8.68, 2.20), (8.68, 2.20, 27.30, 2.20),
+                (27.30, 2.20, 28.80, 3.70), (28.80, 3.70, 28.80, 10.50),
+                (28.80, 10.50, 22.30, 17.00), (22.30, 17.00, 21.00, 17.00)):
         trk("AC_N", *seg, layer=pcbnew.B_Cu)
 
     def add_keepout(poly_pts, no_vias=True):
@@ -232,18 +232,18 @@ def main():
         board.Add(ka)
 
     # ---- 230 V keepout: no zone fills or vias in primary region ----
-    add_keepout(((0.0, 0.0), (36.0, 0.0), (36.0, 24.0), (0.0, 24.0)), no_vias=True)
+    add_keepout(((0.0, 0.0), (34.5, 0.0), (34.5, 24.0), (0.0, 24.0)), no_vias=True)
 
     # ---- Relay dry-contact & top-right OT corridor keepout ----
     add_keepout((
-        (36.0, 0.0), (61.04, 0.0), (61.04, 35.0),
-        (40.3, 35.0), (40.3, 22.8), (36.0, 22.8),
+        (34.5, 0.0), (61.04, 0.0), (61.04, 35.0),
+        (40.3, 35.0), (40.3, 25.5), (34.5, 25.5),
     ), no_vias=False)
 
-    # ---- OpenTherm bus keepout: galvanic isolation across U1/U2 barrier ----
+    # ---- OpenTherm bus keepout: straight galvanic barrier across aligned U1/U2 + OT_A/OT_B corridor ----
     add_keepout((
-        (41.5, 44.0), (61.04, 44.0), (61.04, 75.0), (36.8, 75.0),
-        (36.8, 63.0), (46.8, 63.0), (46.8, 56.5), (41.5, 56.5),
+        (46.5, 35.0), (61.04, 35.0), (61.04, 75.0),
+        (37.5, 75.0), (37.5, 44.0), (46.5, 44.0),
     ), no_vias=False)
 
     # ---- GND pours on both layers (outside the keepouts) ----
