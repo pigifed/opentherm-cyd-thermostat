@@ -39,13 +39,15 @@ mechanical/solidcraft/*.stl
 mechanical/solidcraft/*.3mf
 mechanical/solidcraft/*.gcode
 
-# OS / editor noise
+# OS / editor / Python noise
 .DS_Store
 Thumbs.db
 *~
 *.swp
 .idea/
 .vscode/
+__pycache__/
+*.pyc
 
 # KiCad MCP / tooling artefacts
 hardware/kicad/.kicad-mcp/

@@ -16,8 +16,8 @@ FPLIB_ROOT = "/usr/share/kicad/footprints"
 PLACE = {
     "PS1":  (30.00, 17.00, 270),
     "J1":   (3.60, 6.00, 0),
-    "F1":   (16.00, 6.00, 0),
-    "RV1":  (4.00, 15.50, 0),
+    "F1":   (15.20, 7.80, 0),
+    "RV1":  (24.30, 8.50, 0),
     "J2":   (39.07, 6.00, 0),
     "J3":   (52.07, 6.00, 0),
     "K1":   (51.12, 16.07, 0),
@@ -37,14 +37,14 @@ PLACE = {
     "R5":   (50.70, 72.70, 90),
     "R6":   (54.30, 72.70, 90),
     "R7":   (57.90, 72.70, 90),
-    "U2":   (33.00, 66.00, 0),
+    "U2":   (40.62, 68.54, 180),
     # 5 V output parts
     "D1":   (17.62, 71.83, 90),
     "C1":   (21.86, 63.07, 0),
     "C2":   (27.57, 61.82, 0),
     # MCU connector and TX LED resistor
     "J4":   (12.89, 37.90, 0),
-    "R3":   (3.00, 30.00, 0),
+    "R3":   (12.89, 54.00, 270),
 }
 
 FPLIB = {
@@ -132,7 +132,7 @@ def main():
             fp.SetOrientationDegrees(rot)
 
     # ---- mounting holes ----
-    for n, (hx, hy) in enumerate([(28.0, 4.0), (4.0, 46.0), (4.0, 68.5), (8.0, 58.0), (28.0, 71.5)]):
+    for n, (hx, hy) in enumerate([(33.2, 4.0), (4.0, 46.0), (4.0, 68.5), (8.0, 58.0), (28.0, 71.5)]):
         fp = pcbnew.FootprintLoad(f"{FPLIB_ROOT}/MountingHole.pretty",
                                   "MountingHole_2.5mm")
         fp.SetReference(f"H{n+1}")
@@ -206,37 +206,53 @@ def main():
         t.SetNet(_ni(netname))
         board.Add(t)
 
-    trk("/AC_L_IN", 3.60, 6.00, 3.60, 3.00)     # around J1.2 pad
-    trk("/AC_L_IN", 3.60, 3.00, 16.00, 3.00)
-    trk("/AC_L_IN", 16.00, 3.00, 16.00, 6.00)
-    trk("AC_L", 21.08, 6.01, 21.08, 14.50)
-    trk("AC_L", 21.08, 14.50, 4.00, 14.50)
-    trk("AC_L", 4.00, 14.50, 4.00, 15.50)
-    trk("AC_L", 19.25, 14.50, 19.25, 17.00)
-    for seg in ((8.68, 6.00, 8.68, 16.80), (8.68, 16.80, 9.00, 16.80),
-                (9.00, 16.80, 9.00, 20.00), (9.00, 20.00, 30.00, 20.00),
-                (30.00, 20.00, 30.00, 17.00)):      # AC_N on B.Cu, no vias needed
+    trk("/AC_L_IN", 3.60, 6.00, 3.60, 11.50)     # below J1, >= 3.38 mm from J1.2
+    trk("/AC_L_IN", 3.60, 11.50, 13.20, 11.50)
+    trk("/AC_L_IN", 13.20, 11.50, 15.20, 9.50)
+    trk("/AC_L_IN", 15.20, 9.50, 15.20, 7.80)
+    trk("AC_L", 20.28, 7.81, 24.30, 8.50)
+    trk("AC_L", 20.28, 7.81, 20.28, 15.97)
+    trk("AC_L", 20.28, 15.97, 19.25, 17.00)
+    for seg in ((8.68, 6.00, 8.68, 2.20), (8.68, 2.20, 27.80, 2.20),
+                (27.80, 2.20, 29.30, 3.70), (29.30, 3.70, 29.30, 9.80),
+                (29.30, 9.80, 30.00, 10.50), (30.00, 10.50, 30.00, 17.00)):
         trk("AC_N", *seg, layer=pcbnew.B_Cu)
 
-    # ---- 230 V keepout: no copper of any kind in this region ----
-    ka = pcbnew.ZONE(board)
-    ka.SetIsRuleArea(True)
-    ka.SetDoNotAllowZoneFills(True)
-    ka.SetDoNotAllowTracks(False)
-    ka.SetDoNotAllowVias(True)
-    ka.SetDoNotAllowPads(False)
-    ka.SetLayerSet(pcbnew.LSET.AllCuMask())
-    o = ka.Outline(); o.NewOutline()
-    for (x, y) in ((0.0, 0.0), (36.0, 0.0), (36.0, 23.0), (0.0, 23.0)):
-        o.Append(v(x, y))
-    board.Add(ka)
+    def add_keepout(poly_pts, no_vias=True):
+        ka = pcbnew.ZONE(board)
+        ka.SetIsRuleArea(True)
+        ka.SetDoNotAllowZoneFills(True)
+        ka.SetDoNotAllowTracks(False)
+        ka.SetDoNotAllowVias(no_vias)
+        ka.SetDoNotAllowPads(False)
+        ka.SetLayerSet(pcbnew.LSET.AllCuMask())
+        o = ka.Outline(); o.NewOutline()
+        for (x, y) in poly_pts:
+            o.Append(v(x, y))
+        board.Add(ka)
 
-    # ---- GND pours on both layers (outside the keepout) ----
+    # ---- 230 V keepout: no zone fills or vias in primary region ----
+    add_keepout(((0.0, 0.0), (36.0, 0.0), (36.0, 24.0), (0.0, 24.0)), no_vias=True)
+
+    # ---- Relay dry-contact & top-right OT corridor keepout ----
+    add_keepout((
+        (36.0, 0.0), (61.04, 0.0), (61.04, 35.0),
+        (40.3, 35.0), (40.3, 22.8), (36.0, 22.8),
+    ), no_vias=False)
+
+    # ---- OpenTherm bus keepout: galvanic isolation across U1/U2 barrier ----
+    add_keepout((
+        (41.5, 44.0), (61.04, 44.0), (61.04, 75.0), (36.8, 75.0),
+        (36.8, 63.0), (46.8, 63.0), (46.8, 56.5), (41.5, 56.5),
+    ), no_vias=False)
+
+    # ---- GND pours on both layers (outside the keepouts) ----
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
         z.SetNet(by_name["GND"])
         z.SetLocalClearance(int(0.3 * MM))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         o = z.Outline(); o.NewOutline()
         for (x, y) in ((0.35, 0.35), (60.69, 0.35), (60.69, 74.65), (0.35, 74.65)):
             o.Append(v(x, y))

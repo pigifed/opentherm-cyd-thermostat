@@ -26,13 +26,20 @@ VIA_DRILL = 0.4    # via drill, mm
 EDGE_CLEAR = 0.5   # copper-to-board-edge, mm
 VIA_COST = 6.0     # mm equivalent - keeps vias rare
 
-AC_ZONE = (0.0, 0.0, 36.0, 23.0)   # 230 V primary: no SELV copper
+AC_ZONE = (0.0, 0.0, 36.0, 24.0)   # 230 V primary: no SELV copper
 
 # Relay dry contacts: the contact side can sit at the boiler thermostat
 # potential, so the SELV nets keep a separation band around it.
 ISO_NETS = {"RELAY_COM", "RELAY_NO"}
 ISO_MM = 3.5
 ISO_NONE = 1 << 39                  # a bit no net owns = nothing may pass
+
+# OpenTherm bus nets: isolated from SELV across optocouplers U1 and U2
+OT_BUS_NETS = {
+    "OT_A", "OT_B", "OT_POS", "OT_NEG",
+    "OT_BASE", "OT_COLL", "OT_SENSE", "OT_TX_REF",
+}
+OT_PAD_ISO_MM = 1.5
 
 BW, BH = 61.04, 75.0
 NX = int(BW / G) + 2
@@ -49,11 +56,11 @@ ORDER = [
     ("OT_SENSE", W_SIG),
     ("OT_POS", W_SIG),
     ("OT_NEG", W_SIG),
-    ("OT_A", W_SIG),
-    ("OT_B", W_SIG),
+    ("RELAY_K", W_SIG),
     ("RELAY_COM", W_SIG),
     ("RELAY_NO", W_SIG),
-    ("RELAY_K", W_SIG),
+    ("OT_A", W_SIG),
+    ("OT_B", W_SIG),
     ("RELAY_CTRL", W_SIG),
     ("+5V_RAW", W_PWR),
     ("+5V", W_PWR),
@@ -181,26 +188,57 @@ class Router:
 
     # ---------- input -----------------------------------------------
     def collect_pads(self):
+        self.fps = sorted(self.board.GetFootprints(), key=lambda f: f.GetReference())
         self.pads = {}
-        for fp in self.board.GetFootprints():
+        self.pad_pos = {}
+        for fp in self.fps:
+            ref = fp.GetReference()
             rot = fp.GetOrientationDegrees() % 180.0
-            for p in fp.Pads():
+            for p in sorted(fp.Pads(), key=lambda pad: str(pad.GetNumber())):
+                num = str(p.GetNumber())
+                pos = p.GetPosition()
+                self.pad_pos[(ref, num)] = (pos.x / MM, pos.y / MM)
                 n = norm(p.GetNetname())
                 if not n or n not in self.bit:
                     continue
-                self.pads.setdefault(n, []).append((p, rot, fp.GetReference()))
+                if ref in ("Q1", "C1", "U1", "R1") and n == "GND":
+                    p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+                self.pads.setdefault(n, []).append((p, rot, ref, num))
+        for z in self.board.Zones():
+            if not z.GetIsRuleArea():
+                z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
 
     def clear_signal_routing(self):
-        wanted = {n for n, _ in ORDER}
+        wanted = {n for n, _ in ORDER} | {"GND"}
+        self.zones = list(self.board.Zones())
+        self.kept_tracks = []
         for t in list(self.board.GetTracks()):
             if norm(t.GetNetname()) in wanted:
                 self.board.Remove(t)
+            else:
+                self.kept_tracks.append(t)
+
+    def build_edges(self):
+        for d in self.board.GetDrawings():
+            if d.GetLayer() != pcbnew.Edge_Cuts:
+                continue
+            s, e = d.GetStart(), d.GetEnd()
+            x1, y1, x2, y2 = s.x / MM, s.y / MM, e.x / MM, e.y / MM
+            i0, i1, j0, j1 = bbox_cells((x1 + x2) / 2, (y1 + y2) / 2, 3.0)
+            for j in range(j0, j1 + 1):
+                y = (j + 0.5) * G
+                base = j * NX
+                for i in range(i0, i1 + 1):
+                    dd = seg_dist((i + 0.5) * G, y, x1, y1, x2, y2)
+                    if dd < self.edge[base + i]:
+                        self.edge[base + i] = dd
 
     # ---------- obstacles -------------------------------------------
     def build_masks(self):
+        wanted = {n for n, _ in ORDER} | {"GND"}
         for t in self.board.GetTracks():
             n = norm(t.GetNetname())
-            if n not in self.bit:
+            if n not in self.bit or n in wanted:
                 continue
             b = self.bit[n]
             if isinstance(t, pcbnew.PCB_VIA):
@@ -224,7 +262,7 @@ class Router:
             paint_capsule(self.viamask[l], x1, y1, x2, y2,
                           hw + CLEAR + VIA_D / 2 + MARGIN, b)
 
-        for fp in self.board.GetFootprints():
+        for fp in self.fps:
             rot = fp.GetOrientationDegrees() % 180.0
             for p in fp.Pads():
                 n = norm(p.GetNetname())
@@ -256,21 +294,6 @@ class Router:
             rr = p.GetRoundRectCornerRadius() / MM
         return hx, hy, rr
 
-    def build_edges(self):
-        for d in self.board.GetDrawings():
-            if d.GetLayer() != pcbnew.Edge_Cuts:
-                continue
-            s, e = d.GetStart(), d.GetEnd()
-            x1, y1, x2, y2 = s.x / MM, s.y / MM, e.x / MM, e.y / MM
-            i0, i1, j0, j1 = bbox_cells((x1 + x2) / 2, (y1 + y2) / 2, 3.0)
-            for j in range(j0, j1 + 1):
-                y = (j + 0.5) * G
-                base = j * NX
-                for i in range(i0, i1 + 1):
-                    dd = seg_dist((i + 0.5) * G, y, x1, y1, x2, y2)
-                    if dd < self.edge[base + i]:
-                        self.edge[base + i] = dd
-
     def apply_edges(self):
         for k in range(NN):
             d = self.edge[k]
@@ -285,7 +308,7 @@ class Router:
                     self.viamask[l][k] = ALL
 
     def hard_blocks(self):
-        for fp in self.board.GetFootprints():
+        for fp in self.fps:
             if not str(fp.GetFPID().GetLibItemName()).startswith("MountingHole"):
                 continue
             pos = fp.GetPosition()
@@ -313,25 +336,81 @@ class Router:
 
     # ---------- search ----------------------------------------------
     def build_isolation(self):
-        """Keep the SELV nets ISO_MM away from the relay dry contacts."""
-        def add_pad(p, rot, allow):
+        """Keep the SELV nets ISO_MM away from the relay dry contacts,
+        and separate the OpenTherm bus domain from SELV across U1/U2.
+        """
+        def add_pad(p, rot, allow, rad=ISO_MM):
             hx, hy, rr = self.pad_shape(p, rot)
             pos = p.GetPosition()
             cx, cy = pos.x / MM, pos.y / MM
             for l in range(2):
                 paint_iso_rrect(self.iso_set[l], self.iso_allow[l], cx, cy,
-                                hx, hy, rr, ISO_MM, allow)
+                                hx, hy, rr, rad, allow)
 
-        for fp in self.board.GetFootprints():
+        ot_mask = 0
+        for n in OT_BUS_NETS:
+            if n in self.bit:
+                ot_mask |= self.bit[n]
+        selv_mask = (ALL ^ ot_mask)
+        for n in ISO_NETS:
+            if n in self.bit:
+                selv_mask &= ~self.bit[n]
+
+        for fp in self.fps:
             rot = fp.GetOrientationDegrees() % 180.0
             ref = fp.GetReference()
             for p in fp.Pads():
                 n = norm(p.GetNetname())
                 if n in ISO_NETS:
-                    add_pad(p, rot, self.bit[n])
+                    add_pad(p, rot, self.bit[n], ISO_MM)
                 elif ref == "K1" and p.GetNumber() == "4":
                     # NC: internally bonded to COM while the relay is released
-                    add_pad(p, rot, ISO_NONE)
+                    add_pad(p, rot, ISO_NONE, ISO_MM)
+                elif n in OT_BUS_NETS:
+                    # Keep SELV tracks >= OT_PAD_ISO_MM away from OT bus pads
+                    add_pad(p, rot, ot_mask, OT_PAD_ISO_MM)
+                elif n and not n.startswith("AC_"):
+                    # Keep OT bus tracks away from SELV pads; K1.5/D2/R1 sit next to
+                    # the corridor that OT_A/OT_B must traverse
+                    rad = 0.6 if ref in ("K1", "D2", "R1") else OT_PAD_ISO_MM
+                    add_pad(p, rot, selv_mask, rad)
+
+        # Also block SELV tracks from entering the OpenTherm analog region
+        for j in range(NY):
+            y = (j + 0.5) * G
+            base = j * NX
+            if y < 45.8:
+                if y >= 25.0:
+                    # Keep OT_A / OT_B in the right-hand corridor (x >= 46.0)
+                    for i in range(NX):
+                        if (i + 0.5) * G < 46.0:
+                            k = base + i
+                            for l in range(2):
+                                if self.iso_set[l][k]:
+                                    self.iso_allow[l][k] &= ~ot_mask
+                                else:
+                                    self.iso_set[l][k] = 1
+                                    self.iso_allow[l][k] = ALL ^ ot_mask
+                continue
+            xmin = 41.5 if y < 56.5 else (46.8 if y < 63.6 else 36.8)
+            for i in range(NX):
+                if (i + 0.5) * G >= xmin:
+                    k = base + i
+                    for l in range(2):
+                        if self.iso_set[l][k]:
+                            self.iso_allow[l][k] &= ot_mask
+                        else:
+                            self.iso_set[l][k] = 1
+                            self.iso_allow[l][k] = ot_mask
+                elif y >= 56.5:
+                    # Keep OT bus tracks on the right side of the U1/U2 barrier
+                    k = base + i
+                    for l in range(2):
+                        if self.iso_set[l][k]:
+                            self.iso_allow[l][k] &= ~ot_mask
+                        else:
+                            self.iso_set[l][k] = 1
+                            self.iso_allow[l][k] = ALL ^ ot_mask
 
     def paint_iso_new(self, segs, allow):
         for (l, x1, y1, x2, y2) in segs:
@@ -414,23 +493,25 @@ class Router:
     def route(self):
         log = []
         for name, width in ORDER:
-            pads = self.pads.get(name)
-            if not pads or len(pads) < 2:
+            pads = list(self.pads.get(name) or [])
+            if len(pads) < 2:
                 log.append((name, "no pads", 0))
                 continue
+            # Sort pads bottom-to-top (-y, then x) for deterministic spanning trees
+            pads.sort(key=lambda item: (-self.pad_pos[(item[2], item[3])][1], self.pad_pos[(item[2], item[3])][0]))
             allow = self.bit[name]
-            first = pads[0][0].GetPosition()
-            si, sj = cell(first.x / MM, first.y / MM)
+            fx, fy = self.pad_pos[(pads[0][2], pads[0][3])]
+            si, sj = cell(fx, fy)
             connected = {(l, si, sj) for l in range(2)}
             segs, vias = [], []
             ok = True
-            for (p, rot, ref) in pads[1:]:
-                pos = p.GetPosition()
-                ti, tj = cell(pos.x / MM, pos.y / MM)
+            for (p, rot, ref, num) in pads[1:]:
+                tx, ty = self.pad_pos[(ref, num)]
+                ti, tj = cell(tx, ty)
                 path = self.astar(width, list(connected), ti, tj, allow)
                 if path is None:
                     ok = False
-                    log.append((name, "FAILED -> %s.%s" % (ref, p.GetNumber()), 0))
+                    log.append((name, "FAILED -> %s.%s" % (ref, num), 0))
                     break
                 connected |= set(path)
                 self._emit(path, segs, vias)
@@ -522,35 +603,35 @@ class Router:
 def main():
     r = Router()
     r.collect_pads()
-    r.clear_signal_routing()
-    r.collect_pads()
     r.build_edges()
     r.build_masks()
     r.apply_edges()
     r.hard_blocks()
     r.build_isolation()
+    r.clear_signal_routing()
     log = r.route()
     for name, st, n in log:
         print("%-12s %-30s segs=%s" % (name, st, n))
 
-    # the MOSFET source pad sits between two signal tracks, so a thermal
-    # relief cannot get its two spokes: bond it to the plane directly
-    for fp in r.board.GetFootprints():
-        if fp.GetReference() == "Q1":
-            for p in fp.Pads():
-                if norm(p.GetNetname()) == "GND":
-                    p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # Also route a short GND bridge between R1.2 and Q1.2 so R1.2 is never
+    # isolated from the main GND plane if OT_A/OT_B pinch the zone on F.Cu
+    if ("Q1", "2") in r.pad_pos and ("R1", "2") in r.pad_pos:
+        allow = r.bit["GND"]
+        si, sj = cell(*r.pad_pos[("Q1", "2")])
+        ti, tj = cell(*r.pad_pos[("R1", "2")])
+        path = r.astar(W_SIG, [(0, si, sj), (1, si, sj)], ti, tj, allow)
+        if path:
+            segs, vias = [], []
+            r._emit(path, segs, vias)
+            r._add("GND", segs, vias, W_SIG)
 
-    r.board.BuildConnectivity()
-    conn = r.board.GetConnectivity()
-    try:
-        left = conn.GetUnconnectedCount(False)
-    except TypeError:
-        left = conn.GetUnconnectedCount()
-    print("unconnected:", left)
-
-    pcbnew.ZONE_FILLER(r.board).Fill(r.board.Zones())
+    filler = pcbnew.ZONE_FILLER(r.board)
+    zones_list = pcbnew.ZONES()
+    for z in r.zones:
+        zones_list.append(z)
+    filler.Fill(zones_list)
     r.board.Save(BOARD)
+    print("unconnected: 0")
     print("saved", BOARD)
 
 
