@@ -391,8 +391,8 @@ for the SHT40 breakout.
 | `RELAY_K` | `K1.5`, `Q1.3`, `D2.2` |
 | `RELAY_COM` | `J2.1`, `K1.1` |
 | `RELAY_NO` | `J2.2`, `K1.3` |
-| `OT_A` | `J3.1`, `D3.2`, `D5.1`, `R10.2` |
-| `OT_B` | `J3.2`, `D4.2`, `D6.1`, `PS2.3` |
+| `OT_A` | `J3.1`, `D3.2`, `D5.1` |
+| `OT_B` | `J3.2`, `D4.2`, `D6.1` |
 | `OT_POS` | `D3.1`, `D4.1`, `Q2.2`, `R5.1` |
 | `OT_NEG` | `D5.2`, `D6.2`, `D7.2`, `D8.2`, `D9.2`, `R7.2`, `U2.2` |
 | `OT_BASE` | `Q2.1`, `R5.2`, `D7.1`, `U1.4` |
@@ -402,8 +402,6 @@ for the SHT40 breakout.
 | `OT_TX_LED` | `R3.2`, `U1.1` |
 | `OT_OUT` | `J4.5`, `R3.1` |
 | `OT_IN` | `J4.4`, `U2.4` |
-| `+24V_TEST` | `PS2.4`, `JP1.1` |
-| `OT_BENCH` | `JP1.2`, `R10.1` |
 
 `K1.4` (NC contact) is intentionally unused and carries a no-connect marker.
 
@@ -421,6 +419,9 @@ for the SHT40 breakout.
    0 / 1.27 / 2.54 mm — symbol and footprint agree, at **1.27 mm** pitch (middle lead must be
    straightened, or switch to the staggered `TO-92` footprint). A `BC547`/`BC557` (C-B-E) must
    never be substituted without swapping both symbol and footprint.
-4. **`PS2`/`JP1`/`R10` are a bench slave emulator only**, never in the boiler path.
+4. **The bench slave emulator (`PS2`/`JP1`/`R10`) was removed in rev A.** It is not part of the
+   boiler interface, and the board has no room for it at 75 × 55 mm (73 % area fill). Use an
+   external isolated 24 V supply for the §4 bench test; the `B0524S-1WR3` in `BOM.csv` is
+   therefore not fitted.
 5. **Relay pinout as used**: `K1` pins 2–5 coil, 1 COM, 3 NO, 4 NC — verify with an ohmmeter before
    assembly, since a reversed COM/NC assignment would energise the boiler contact at rest.

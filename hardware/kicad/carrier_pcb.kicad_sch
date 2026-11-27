@@ -4983,105 +4983,9 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "carrier_local:B0524S-1WR3")
-		(at 149.86 232.41 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d8717db6-89b5-480a-a4df-9a8c83df1912")
-		(property "Reference" "PS2"
-			(at 149.86 228.6 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "B0524S-1WR3"
-			(at 149.86 236.22 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "Converter_DCDC:Converter_DCDC_Murata_CRE1xxxxxxSC_THT"
-			(at 149.86 232.41 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" "~"
-			(at 149.86 232.41 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(instances
-			(project "carrier_pcb"
-				(path "/b84dc099-6bfb-4221-9870-553d6100d92d"
-					(reference "PS2") (unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 185.42 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "30e78827-272e-4011-8773-cb4adbbf9ca9")
-		(property "Reference" "JP1"
-			(at 185.42 224.79 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "OT_BENCH"
-			(at 185.42 232.41 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 185.42 228.6 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" "~"
-			(at 185.42 228.6 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(instances
-			(project "carrier_pcb"
-				(path "/b84dc099-6bfb-4221-9870-553d6100d92d"
-					(reference "JP1") (unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 204.47 214.63 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3d4d0407-917c-48cc-b05a-4b143e64e311")
-		(property "Reference" "R10"
-			(at 204.47 210.82 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "1k5"
-			(at 204.47 218.44 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 204.47 214.63 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" "~"
-			(at 204.47 214.63 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(instances
-			(project "carrier_pcb"
-				(path "/b84dc099-6bfb-4221-9870-553d6100d92d"
-					(reference "R10") (unit 1)
-				)
-			)
-		)
-	)
+	
+	
+	
 	
 	
 	
@@ -5423,39 +5327,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 137.16 231.14 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "aa2148a5-5627-4664-9de6-a94e2ffbe872")
-		(property "Reference" "#PWR010"
-			(at 137.16 237.49 90)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Value" "GND"
-			(at 137.16 236.22 90)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 137.16 231.14 90)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" "~"
-			(at 137.16 231.14 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(instances
-			(project "carrier_pcb"
-				(path "/b84dc099-6bfb-4221-9870-553d6100d92d"
-					(reference "#PWR010") (unit 1)
-				)
-			)
-		)
-	)
+	
 	(symbol
 		(lib_id "power:+5V")
 		(at 151.13 48.26 90)
@@ -5621,39 +5493,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 137.16 233.68 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "96f4dfdb-1b6d-4714-b773-6fd98995ba77")
-		(property "Reference" "#PWR016"
-			(at 137.16 227.33 90)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Value" "+5V"
-			(at 137.16 228.6 90)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 137.16 233.68 90)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" "~"
-			(at 137.16 233.68 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(instances
-			(project "carrier_pcb"
-				(path "/b84dc099-6bfb-4221-9870-553d6100d92d"
-					(reference "#PWR016") (unit 1)
-				)
-			)
-		)
-	)
+	
 	(global_label "+5V_RAW"
 		(shape bidirectional)
 		(at 143.51 55.88 0)
@@ -5768,12 +5608,7 @@
 		(effects (font (size 1.524 1.524)) (justify right))
 		(uuid "d7070b0e-bc55-4bb0-9635-57318323c737")
 	)
-	(global_label "OT_A"
-		(shape bidirectional)
-		(at 204.47 228.6 270)
-		(effects (font (size 1.524 1.524)) (justify right))
-		(uuid "de77a247-2c5e-49c7-90c0-32b4d2e8adc0")
-	)
+	
 	(global_label "OT_B"
 		(shape bidirectional)
 		(at 49.53 172.72 180)
@@ -5792,36 +5627,11 @@
 		(effects (font (size 1.524 1.524)) (justify right))
 		(uuid "91d0d37c-71ab-4a98-8f2f-85a84e5c50d3")
 	)
-	(global_label "OT_B"
-		(shape bidirectional)
-		(at 162.56 231.14 0)
-		(effects (font (size 1.524 1.524)) (justify left))
-		(uuid "1953dc0a-73dd-4097-8230-b4a2ebaaad22")
-	)
-	(global_label "+24V_TEST"
-		(shape bidirectional)
-		(at 162.56 233.68 0)
-		(effects (font (size 1.524 1.524)) (justify left))
-		(uuid "307ea5ff-fb7f-455a-947d-a78fdede8b73")
-	)
-	(global_label "+24V_TEST"
-		(shape bidirectional)
-		(at 175.26 228.6 180)
-		(effects (font (size 1.524 1.524)) (justify right))
-		(uuid "a766f4a7-3b61-4d4f-b0ba-c0c3172be1fe")
-	)
-	(global_label "OT_BENCH"
-		(shape bidirectional)
-		(at 175.26 231.14 180)
-		(effects (font (size 1.524 1.524)) (justify right))
-		(uuid "89f18087-9feb-4437-b1c4-9afa63ffe9a1")
-	)
-	(global_label "OT_BENCH"
-		(shape bidirectional)
-		(at 204.47 200.66 90)
-		(effects (font (size 1.524 1.524)) (justify left))
-		(uuid "855f5326-cbfb-49ea-8808-0e9f2c1bc999")
-	)
+	
+	
+	
+	
+	
 	
 	
 	
@@ -12710,6 +12520,1598 @@
 	
 	
 	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	(text "OpenTherm stage copied verbatim from OT-Thing v2 (OTThing.xml).\nValues set the 15-18 V / <=7 V line levels and the ~12 mA RX threshold.\nDo not re-derive resistor or Zener values."
+		(exclude_from_sim no)
+		(at 150.0 240.0 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "3c221237-be37-40bb-9f89-dc9ed0e028ac")
+	)
+	(text "U2 (RX) is wired open-collector: emitter to GND, collector to OT_IN (GPIO14),\nwhich therefore needs the ESP32-S3 internal pull-up.\nPolarity: OT_IN LOW = boiler current HIGH (17-23 mA). Inverted vs. the reference."
+		(exclude_from_sim no)
+		(at 150.0 250.0 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "8fb0a1fe-eeb0-4785-b2a1-98041b77b862")
+	)
+	(text "K1 G5LE-1 pinout used here: pins 2-5 = coil, 1 = COM, 3 = NO, 4 = NC.\nJ2 carries the dry contact (COM/NO) to the boiler thermostat input.\nVerify pinout with an ohmmeter before assembly."
+		(exclude_from_sim no)
+		(at 250.0 240.0 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "9f2dd1c5-a011-4c9b-9d38-9d35be8e356a")
+	)
+	(text "PS2 (B0524S-1WR3) + JP1 + R10 = bench slave emulator only, NOT part of the\nboiler interface. JP1 open in normal operation; the boiler powers the bus."
+		(exclude_from_sim no)
+		(at 150.0 260.0 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "2ab0dd03-efb5-45c3-9dd6-71416366043f")
+	)
+	(text "No NPN transistor in this stage: the validated OT-Thing master uses only the\n2N3906 PNP shunt. 2N3904 is a BOM spare (DNP) - do not add an unvalidated\nNPN current-sense stage. TO-92 pin order here is E-B-C (pin 1 = E)."
+		(exclude_from_sim no)
+		(at 150 270 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "04372de7-b2d8-4b1b-96db-6963e9638d8b")
+	)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	(wire
 		(pts (xy 138.43 60.96) (xy 143.51 60.96))
 		(stroke (width 0) (type solid))
@@ -12756,11 +14158,6 @@
 		(uuid "cd427575-ebce-401e-aa08-6a79b34fed44")
 	)
 	(wire
-		(pts (xy 137.16 231.14) (xy 142.24 231.14))
-		(stroke (width 0) (type solid))
-		(uuid "364f8731-3c93-406f-adb0-23c50f5891b3")
-	)
-	(wire
 		(pts (xy 151.13 48.26) (xy 156.21 48.26))
 		(stroke (width 0) (type solid))
 		(uuid "da9677ef-35cf-4548-bc58-a16e71f65df0")
@@ -12784,11 +14181,6 @@
 		(pts (xy 281.94 44.45) (xy 287.02 44.45))
 		(stroke (width 0) (type solid))
 		(uuid "da08c374-235e-4a4d-8c6d-e320f8f3c004")
-	)
-	(wire
-		(pts (xy 137.16 233.68) (xy 142.24 233.68))
-		(stroke (width 0) (type solid))
-		(uuid "36048fb2-81f9-4dc5-bb85-6beb80bec1cb")
 	)
 	(wire
 		(pts (xy 138.43 55.88) (xy 143.51 55.88))
@@ -12886,11 +14278,6 @@
 		(uuid "fc9653af-49e3-45d4-92a2-4c865f776ab8")
 	)
 	(wire
-		(pts (xy 204.47 218.44) (xy 204.47 228.6))
-		(stroke (width 0) (type solid))
-		(uuid "acefd371-456a-4838-a9b9-22632001aebe")
-	)
-	(wire
 		(pts (xy 49.53 172.72) (xy 54.61 172.72))
 		(stroke (width 0) (type solid))
 		(uuid "ad77d21a-9a3e-47b7-8c36-9546cacdbd2a")
@@ -12904,31 +14291,6 @@
 		(pts (xy 91.44 199.39) (xy 96.52 199.39))
 		(stroke (width 0) (type solid))
 		(uuid "547ed528-4bc4-4438-9f25-9abe6c8e8706")
-	)
-	(wire
-		(pts (xy 157.48 231.14) (xy 162.56 231.14))
-		(stroke (width 0) (type solid))
-		(uuid "06f3f63e-b4d7-444a-8af2-96f27d2f1480")
-	)
-	(wire
-		(pts (xy 157.48 233.68) (xy 162.56 233.68))
-		(stroke (width 0) (type solid))
-		(uuid "047dd8b3-7571-4687-a478-bb3ab54efe99")
-	)
-	(wire
-		(pts (xy 175.26 228.6) (xy 180.34 228.6))
-		(stroke (width 0) (type solid))
-		(uuid "a048c042-3733-4370-963d-4c893ff1f5cf")
-	)
-	(wire
-		(pts (xy 175.26 231.14) (xy 180.34 231.14))
-		(stroke (width 0) (type solid))
-		(uuid "09dc45a2-f22c-41e8-a3ba-c79d1d2efc71")
-	)
-	(wire
-		(pts (xy 204.47 200.66) (xy 204.47 210.82))
-		(stroke (width 0) (type solid))
-		(uuid "a786cb2c-013e-4562-a4f2-f432e29f6fd0")
 	)
 	(wire
 		(pts (xy 33.02 46.99) (xy 69.85 46.99))
@@ -13444,51 +14806,6 @@
 		(pts (xy 194.31 67.31) (xy 194.31 72.39))
 		(stroke (width 0) (type solid))
 		(uuid "a2b78aa6-0c89-4225-b50a-f9b16600f483")
-	)
-	(text "OpenTherm stage copied verbatim from OT-Thing v2 (OTThing.xml).\nValues set the 15-18 V / <=7 V line levels and the ~12 mA RX threshold.\nDo not re-derive resistor or Zener values."
-		(exclude_from_sim no)
-		(at 150.0 240.0 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "3c221237-be37-40bb-9f89-dc9ed0e028ac")
-	)
-	(text "U2 (RX) is wired open-collector: emitter to GND, collector to OT_IN (GPIO14),\nwhich therefore needs the ESP32-S3 internal pull-up.\nPolarity: OT_IN LOW = boiler current HIGH (17-23 mA). Inverted vs. the reference."
-		(exclude_from_sim no)
-		(at 150.0 250.0 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "8fb0a1fe-eeb0-4785-b2a1-98041b77b862")
-	)
-	(text "K1 G5LE-1 pinout used here: pins 2-5 = coil, 1 = COM, 3 = NO, 4 = NC.\nJ2 carries the dry contact (COM/NO) to the boiler thermostat input.\nVerify pinout with an ohmmeter before assembly."
-		(exclude_from_sim no)
-		(at 250.0 240.0 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "9f2dd1c5-a011-4c9b-9d38-9d35be8e356a")
-	)
-	(text "PS2 (B0524S-1WR3) + JP1 + R10 = bench slave emulator only, NOT part of the\nboiler interface. JP1 open in normal operation; the boiler powers the bus."
-		(exclude_from_sim no)
-		(at 150.0 260.0 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "2ab0dd03-efb5-45c3-9dd6-71416366043f")
-	)
-	(text "No NPN transistor in this stage: the validated OT-Thing master uses only the\n2N3906 PNP shunt. 2N3904 is a BOM spare (DNP) - do not add an unvalidated\nNPN current-sense stage. TO-92 pin order here is E-B-C (pin 1 = E)."
-		(exclude_from_sim no)
-		(at 150 270 0)
-		(effects
-			(font (size 1.27 1.27))
-			(justify left bottom)
-		)
-		(uuid "04372de7-b2d8-4b1b-96db-6963e9638d8b")
 	)
 	(sheet_instances
 		(path "/"

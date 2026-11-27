@@ -70,8 +70,8 @@ Every schematic and PCB layout change in `hardware/kicad/` must enforce these ru
   [`docs/REFERENCE_ANALYSIS.md`](docs/REFERENCE_ANALYSIS.md) §3.2. Copy values, do not re-derive them.
 - **Signal roles (OpenTherm v2.2):** the boiler is the **current** source (TX: `Ihigh` 17–23 mA,
   `Ilow` 5–9 mA); the thermostat is the **voltage** modulator (TX: `Vhigh` 15–18 V, idle `Vlow` ≤ 7 V)
-  and senses current at ≈ 13 mA. **No 24 V rail exists in the boiler path** — the `B0524S-1WR3` is a
-  bench-emulator option behind an open-by-default jumper only.
+  and senses current at ≈ 13 mA. **No 24 V rail exists in the boiler path** — the `B0524S-1WR3` is not fitted
+  in rev A; the bench test uses an external isolated 24 V supply.
 - **Firmware polarity:** `OT_OUT` (`GPIO21`) is **inverting** (HIGH = shunt on = line idle `Vlow`);
   hold it HIGH whenever not transmitting. `OT_IN` (`GPIO14`) is **also inverting** in this build:
   the RX optocoupler is wired open-collector (emitter→`GND`, collector→`GPIO14`), so the pin needs
