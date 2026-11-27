@@ -359,9 +359,10 @@ bridge.
 
 ## 5. Implemented Carrier Schematic (`hardware/kicad/carrier_pcb.kicad_sch`)
 
-First draft created 2026-11-27. Status: **connectivity verified against the exported netlist and
-`kicad-cli sch erc` returns 0 violations**; the OpenTherm cluster still needs a hand-layout pass
-(the auto-router produced crossings).
+Schematic and PCB (`hardware/kicad/carrier_pcb.kicad_pcb`) are complete and verified:
+`kicad-cli sch erc --exit-code-violations` returns **0 violations**, and `kicad-cli pcb drc --exit-code-violations`
+returns **0 errors, 0 unconnected items** (see [`docs/PCB_LAYOUT_NOTES.md`](PCB_LAYOUT_NOTES.md) for the
+full placement, routing, and domain clearance summary).
 
 ### 5.1 Interconnect header `J4` (2.54 mm, 1×6) and its cable mapping
 
@@ -385,8 +386,8 @@ for the SHT40 breakout.
 | `AC_L` | `F1.2`, `RV1.1`, `PS1.2` |
 | `AC_N` | `J1.2`, `RV1.2`, `PS1.1` |
 | `+5V_RAW` | `PS1.4`, `D1.2`, `C1.1` |
-| `+5V` | `D1.1`, `C2.1`, `D2.1`, `J4.1`, `K1.2`, `PS2.2` |
-| `GND` | `PS1.3`, `C1.2`, `C2.2`, `Q1.2`, `R1.2`, `J4.2`, `J4.6`, `U1.2`, `U2.3`, `PS2.1` |
+| `+5V` | `D1.1`, `C2.1`, `D2.1`, `J4.1`, `K1.2` |
+| `GND` | `PS1.3`, `C1.2`, `C2.2`, `Q1.2`, `R1.2`, `J4.2`, `J4.6`, `U1.2`, `U2.3` |
 | `RELAY_CTRL` | `J4.3`, `Q1.1`, `R1.1` |
 | `RELAY_K` | `K1.5`, `Q1.3`, `D2.2` |
 | `RELAY_COM` | `J2.1`, `K1.1` |
@@ -420,8 +421,8 @@ for the SHT40 breakout.
    straightened, or switch to the staggered `TO-92` footprint). A `BC547`/`BC557` (C-B-E) must
    never be substituted without swapping both symbol and footprint.
 4. **The bench slave emulator (`PS2`/`JP1`/`R10`) was removed in rev A.** It is not part of the
-   boiler interface, and the board has no room for it at 75 × 55 mm (73 % area fill). Use an
-   external isolated 24 V supply for the §4 bench test; the `B0524S-1WR3` in `BOM.csv` is
-   therefore not fitted.
+   boiler interface, and the board was resized to **`61.04 × 75.00 mm` portrait** (matching the
+   `FNK0104S` display width, with a 37 mm chamber below for the SHT40). Use an external isolated
+   24 V supply for the §4 bench test; the `B0524S-1WR3` in `BOM.csv` is therefore not fitted.
 5. **Relay pinout as used**: `K1` pins 2–5 coil, 1 COM, 3 NO, 4 NC — verify with an ohmmeter before
    assembly, since a reversed COM/NC assignment would energise the boiler contact at rest.

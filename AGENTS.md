@@ -17,11 +17,11 @@ The thermostat consists of two distinct modules housed in a custom 3D-printed wa
      - `P4` (`I2C` 4P 1.25 mm): `3.3V`, `GND`, `GPIO15` (`SCL`), `GPIO16` (`SDA`) feeding the external **Sensirion SHT40** breakout (`0x44`) mounted in an isolated, vented thermal chamber of the enclosure.
 
 2. **Rear Carrier PCB (Custom KiCad Design, `hardware/kicad/`)**:
-   - **Maximum Dimensions**: **<= 75.0 mm (W) × 55.0 mm (H)**, 2-layer FR4, 1.6 mm thickness.
+   - **Dimensions**: **`61.04 mm (W) × 75.00 mm (H)` portrait** (width matches the `FNK0104S` display module; leaves a 37 mm chamber below for the SHT40), 2-layer FR4, 1.6 mm thickness.
    - Provides:
      - Isolated 230V AC -> 5V DC power supply (**Mean Well `IRM-05-5`**).
      - Dry-contact SPDT/SPST-NO boiler relay (**Omron/Aratas `G5LE-1-DC5`**).
-     - Galvanically isolated **OpenTherm Master** interface for a Baxi condensing boiler (plus optional isolated 5V->24V DC-DC **`B0524S-1WR3`** SIP-4).
+     - Galvanically isolated **OpenTherm Master** interface for a Baxi condensing boiler (`B0524S-1WR3` is not fitted in rev A; bench testing uses an external 24 V supply).
 
 ---
 
