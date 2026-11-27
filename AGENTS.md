@@ -7,6 +7,7 @@ This file defines the architectural invariants, hardware constraints, safety rul
 ## 1. Two-Board Hardware Architecture
 
 The thermostat consists of two distinct modules housed in a custom 3D-printed wall-mounted PETG/ASA enclosure (`mechanical/solidcraft/`):
+   - **Enclosure (rev A, built)**: two printed parts — `FrontShell` (bezel, four walls, SHT40 chamber baffle, vents) and `BackPanel` (wall plate, carrier-PCB standoffs, case-screw pads) — **`78.0 × 117.61 × 45.7 mm`**, 0.2 mm part line, joined by 4 side M3 screws. Parameters, print orientation, screw schedule and known limits: [`docs/ENCLOSURE.md`](docs/ENCLOSURE.md). Source: `mechanical/solidcraft/thermostat_enclosure.sc`.
 
 1. **Front Display & MCU Module (Off-the-shelf)**:
    - **Freenove ESP32-S3 CYD 4.0" (`FNK0104S` / `ES3C40P`)** — 320×480 IPS TFT (`ST7796S` 4-line SPI), capacitive touch (`FT6336U` I2C `0x38`), ESP32-S3R8 (16MB Flash / 8MB Octal PSRAM), audio codec (`ES8311` I2C `0x18`), USB-C.
