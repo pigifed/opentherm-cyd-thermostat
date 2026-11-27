@@ -1,0 +1,48 @@
+# Reference library — cloned read-only upstream repos, never committed
+references/
+
+# KiCad
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+fp-info-cache
+_autosave-*
+*.kicad_wks
+
+# KiCad generated output
+hardware/kicad/gerbers/
+hardware/kicad/fabrication/
+hardware/kicad/*.gbr
+hardware/kicad/*.drl
+hardware/kicad/*.gbrjob
+hardware/kicad/*.net
+hardware/kicad/*.rpt
+hardware/kicad/erc.rpt
+hardware/kicad/drc.rpt
+
+# ESPHome / PlatformIO
+firmware/esphome/.esphome/
+firmware/esphome/secrets.yaml
+firmware/esphome/*.bin
+firmware/esphome/*.ota.bin
+firmware/esphome/.pioenvs/
+firmware/esphome/.piolibdeps/
+firmware/esphome/.clangd/
+firmware/esphome/compile_commands.json
+.esphome/
+.pio/
+
+# 3D / CAD exports (regenerate from sources)
+mechanical/solidcraft/*.step
+mechanical/solidcraft/*.stl
+mechanical/solidcraft/*.3mf
+mechanical/solidcraft/*.gcode
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.idea/
+.vscode/

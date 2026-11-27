@@ -1,0 +1,20 @@
+BOM Termostato Smart Dual-Mode (Relay + OpenTherm),,,,,,,,,,,,,
+"Distinta Base con Moduli Pronti (CYD 4.0"") e Scheda Posteriore 100% THT (Saldatura a mano - Zero PCBA SMD)",,,,,,,,,,,,,
+,,,,,,,,,,,,,
+Ref,Blocco,Componente,Specifica / Valore,Package,Codice / MPN,Categoria,Montaggio,Qta_1Unit,Costo_Unit_EUR,Costo_1Unit_EUR,Costo_2Unit_EUR,Fornitore / Link,Note
+MOD1,Core + Display,"Freenove ESP32-S3 CYD 4.0""","4.0"" IPS 320x480 ST7796 + Touch Capacitivo FT6336 + ESP32-S3 16MB/8MB PSRAM + USB-C + Audio",Modulo All-in-One,FNK0104S,Modulo Pronto,Cavetti JST/Header,1,"€28,00","€28,00","€56,00",Amazon.it (consegna 2gg) / https://github.com/Freenove/Freenove_ESP32_S3_Display,Verificare che sia ESP32-S3 capacitivo (FNK0104S)
+MOD2,Sensore Temp/Umidità,Breakout Sensirion SHT40 I2C,Sensore Temp/Hum +-0.2C indirizzo 0x44 su bus I2C condiviso (GPIO15/16),Modulo Breakout 4-pin,SHT40 Breakout,Modulo Pronto,Cavetto I2C 4-pin,1,"€3,50","€3,50","€7,00",Amazon / AliExpress,Montato in camera ventilata isolata nel case 3D
+SUBTOTALE MODULI PRONTI (AMAZON / BREAKOUT),,,,,,,,2,,"€31,50","€63,00",,"2 moduli pronti all-in-one ad alta integrazione (display touch 4.0"" + sensore T/H)"
+PS1,Power 230V,Mean Well IRM-05-5,AC/DC 85-264VAC -> 5V 1A Classe II,THT PCB,IRM-05-5,THT PCB,Mano (THT),1,"€7,00","€7,00","€14,00",https://www.tme.eu/en/details/irm-05-5/pcb-ac-dc-converters/mean-well/,Certificato UL/CE; 45.7x25.4x21.5mm
+"F1,RV1",Sicurezza 230V,Fusibile T1A 250V + MOV 07D471K,Fusibile ritardato + Varistore 275VAC,THT radiale,T1A / 07D471K,THT PCB,Mano (THT),1,"€1,00","€1,00","€2,00",TME / Mouser / Amazon,Obbligatori a monte di IRM-05-5
+K1,Relè Caldaia,Omron/Aratas G5LE-1 5VDC,Relè 5V SPDT 10A contatto pulito,THT,G5LE-1-DC5,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",https://www.tme.eu/it/details/g5le-1-5/rele-elettromagnetici-miniaturizzati/aratas-formerly-omron-components/g5le-1-5vdc/,Contatto pulito NO/COM per caldaia Baxi
+PS2,OpenTherm 24V,DC-DC Isolato B0524S-1WR3,5V->24V 1W isolato 1.5kV,THT SIP-4,B0524S-1WR3,THT PCB,Mano (THT),1,"€3,50","€3,50","€7,00",https://www.lcsc.com/product-detail/C7500908.html,Opzionale all'inizio; saldare per attivare OpenTherm
+"U1,U2",OpenTherm,2x Optoisolatore PC817C,Isolamento RX/TX caldaia Baxi,DIP-4 THT,PC817C DIP-4,THT PCB,Mano (THT),2,"€0,25","€0,50","€1,00",TME / Amazon,Versione DIP-4 facile da saldare a mano
+Q1-Q3,Driver & OT,Transistor 2N7000 + 2N3904 + 2N3906,MOSFET driver relè + stadio corrente OpenTherm,TO-92 THT,2N7000 / 2N3904 / 2N3906,THT PCB,Mano (THT),3,"€0,15","€0,45","€0,90",TME / Amazon,Valori esatti da schema OT-Thing
+D1-D3,Protezione,Diodi 1N5819 (Schottky) + 1N4148,Anti-backfeed 5V verso Freenove + flyback relè,DO-41 / DO-35 THT,1N5819 / 1N4148,THT PCB,Mano (THT),3,"€0,10","€0,30","€0,60",TME / Amazon,1N5819 protegge USB-C del Freenove
+R_C_THT,Passivi,Kit Resistenze 1/4W + Condensatori THT,"Pull-down relè, resistenze OpenTherm, condensatori filtro",THT assiale/radiale,Vari THT,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",Kit / Amazon,Tutti passivi standard THT
+J1-J3,Morsettiere,3x Morsettiera a vite 2 poli 5.08mm,"230V_IN, RELAY_NO_COM, OT_BUS",THT 5.08mm,KF301-2P,THT PCB,Mano (THT),3,"€0,50","€1,50","€3,00",Amazon / TME,Lato posteriore verso foro muro
+J4,Interconnessione,Header 2.54mm / JST-GH o XH,"Collegamento 5V, GND, RELAY, OT_IN, OT_OUT verso Freenove",THT,Pin Header 2.54mm,THT PCB,Mano (THT),1,"€0,50","€0,50","€1,00",Amazon / Kit,Usa cavetti inclusi col Freenove o Dupont/JST
+MECH1,Meccanica,Viti e Inserti termici M2.5 / M3,"Fissaggio Freenove, PCB posteriore e case 3D PETG/ASA",Vari,Kit M2.5/M3,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",Amazon / Ferramenta,Per chiusura guscio SolidCraft
+SUBTOTALE COMPONENTI THT (PCB POSTERIORE SALDATURA A MANO),,,,,,,,18,,"€19,25","€38,50",,11 codici THT da assemblare manualmente su circuito stampato posteriore
+TOTALE COMPLESSIVO DISTINTA BASE (BOM),,,,,,,,20,,"€50,75","€101,50",,Totale moduli e componenti per 1 termostato (K20) e 2 termostati (L20)
