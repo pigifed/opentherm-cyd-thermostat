@@ -132,7 +132,7 @@ def main():
             fp.SetOrientationDegrees(rot)
 
     # ---- mounting holes ----
-    for n, (hx, hy) in enumerate([(28.0, 2.5), (3.0, 46.0), (3.0, 68.5), (8.0, 58.0), (36.0, 73.0)]):
+    for n, (hx, hy) in enumerate([(28.0, 4.0), (4.0, 46.0), (4.0, 68.5), (8.0, 58.0), (28.0, 71.5)]):
         fp = pcbnew.FootprintLoad(f"{FPLIB_ROOT}/MountingHole.pretty",
                                   "MountingHole_2.5mm")
         fp.SetReference(f"H{n+1}")

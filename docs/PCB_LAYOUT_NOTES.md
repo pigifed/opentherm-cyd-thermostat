@@ -38,6 +38,19 @@ Silkscreen placement is `hardware/kicad/scripts/fix_silkscreen.py`.
 
 Full order: `build_board.py` → `route_signals.py` → `fix_silkscreen.py`.
 
+## Mounting holes
+
+Five M2.5 holes, each now leaving at least 2.25 mm of board material to the nearest edge
+(≈ one hole diameter, the usual rule to stop the laminate cracking under screw torque):
+
+| Ref | Position | Material to edge |
+|---|---|---|
+| `H1` | (28.0, 4.0) | 2.75 mm |
+| `H2` | (4.0, 46.0) | 2.75 mm |
+| `H3` | (4.0, 68.5) | 2.75 mm |
+| `H4` | (8.0, 58.0) | 6.75 mm |
+| `H5` | (28.0, 71.5) | 2.25 mm |
+
 ## Relay dry-contact isolation
 
 `K1`'s contact terminals (`COM` = pad 1, `NO` = pad 3, `NC` = pad 4) are treated as a separate
