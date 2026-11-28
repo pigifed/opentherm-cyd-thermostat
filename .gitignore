@@ -38,6 +38,8 @@ mechanical/solidcraft/*.step
 mechanical/solidcraft/*.stl
 mechanical/solidcraft/*.3mf
 mechanical/solidcraft/*.gcode
+mechanical/*.step
+mechanical/assembly_parts.json
 
 # OS / editor / Python noise
 .DS_Store
