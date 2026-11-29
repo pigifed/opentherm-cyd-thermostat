@@ -44,6 +44,13 @@ DISP_PCB_Z0, DISP_PCB_Z1 = 4.25, 5.85
 LENS_W, LENS_H, LENS_T = 60.88, 94.57, 1.35
 LENS_CY, LENS_Z0 = 58.805, 0.65
 
+# SHT41 breakout (Ulegqin module, ASIN B0HJVTSD1M): 4 corner holes on a
+# 12.7 x 20.32 mm grid, 6-pin 2.54 header on one long edge, 4-pin JST sockets
+# on both short ends.  Mounted with its long axis along x, on the 4 panel bosses.
+SENS_W, SENS_H, SENS_T = 25.4, 17.8, 1.6
+SENS_CY = 16.0                    # board centre height in the chamber
+SENS_Z0 = 38.2                    # boss tops (panel face 43.2 minus 5 mm)
+
 Y_OFF = BOARD_TOP_Y - CARRIER_DROP - 0.0   # device y of KiCad y = 0
 X_OFF = BOARD_W / 2.0                      # device x of KiCad x = 0 (mirrored)
 
@@ -90,6 +97,22 @@ def main():
                                         App.Vector(-DISP_W / 2.0, DISP_BOT, DISP_PCB_Z0)))
     feature("Display_Lens", Part.makeBox(LENS_W, LENS_H, LENS_T,
                                          App.Vector(-LENS_W / 2.0, LENS_CY - LENS_H / 2.0, LENS_Z0)))
+
+    # ---- SHT41 breakout in the sensor chamber --------------------------------
+    # board on the 4 panel bosses, component side facing the cavity (-z)
+    feature("SensorBoard", Part.makeBox(SENS_W, SENS_H, SENS_T,
+                                        App.Vector(-SENS_W / 2.0, SENS_CY - SENS_H / 2.0, SENS_Z0)))
+    for sx, name in ((1, "SensorJST_R"), (-1, "SensorJST_L")):
+        # 4-pin JST socket on a short edge: body 4.6 x 8.5 x 5.0, standing on the front face
+        base_x = sx * SENS_W / 2.0 - (4.6 if sx > 0 else 0.0)
+        feature(name, Part.makeBox(4.6, 8.5, 5.0,
+                                   App.Vector(base_x, SENS_CY - 4.25, SENS_Z0 - 5.0)))
+    feature("Sensor_SHT41", Part.makeBox(1.5, 1.5, 0.85,          # DFN-4
+                                         App.Vector(-0.75, SENS_CY - 0.75, SENS_Z0 - 0.85)))
+    feature("Sensor_SOIC", Part.makeBox(5.0, 4.0, 1.6,            # level shifter
+                                        App.Vector(3.5, SENS_CY + 2.0, SENS_Z0 - 1.6)))
+    feature("Sensor_SOT23", Part.makeBox(3.0, 1.8, 1.1,           # regulator
+                                         App.Vector(-5.6, SENS_CY - 5.5, SENS_Z0 - 1.1)))
 
     # ---- printed parts -------------------------------------------------------
     # the shell reaches the front plate (z = 0); the panel sits at z 19.1..45.7
