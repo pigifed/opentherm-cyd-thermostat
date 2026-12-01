@@ -2,19 +2,42 @@ BOM Termostato Smart Dual-Mode (Relay + OpenTherm),,,,,,,,,,,,,
 "Distinta Base con Moduli Pronti (CYD 4.0"") e Scheda Posteriore 100% THT (Saldatura a mano - Zero PCBA SMD)",,,,,,,,,,,,,
 ,,,,,,,,,,,,,
 Ref,Blocco,Componente,Specifica / Valore,Package,Codice / MPN,Categoria,Montaggio,Qta_1Unit,Costo_Unit_EUR,Costo_1Unit_EUR,Costo_2Unit_EUR,Fornitore / Link,Note
-MOD1,Core + Display,"Freenove ESP32-S3 CYD 4.0""","4.0"" IPS 320x480 ST7796 + Touch Capacitivo FT6336 + ESP32-S3 16MB/8MB PSRAM + USB-C + Audio",Modulo All-in-One,FNK0104S,Modulo Pronto,Cavetti JST/Header,1,"€28,00","€28,00","€56,00",Amazon.it (consegna 2gg) / https://github.com/Freenove/Freenove_ESP32_S3_Display,Verificare che sia ESP32-S3 capacitivo (FNK0104S)
-MOD2,Sensore Temp/Umidità,Breakout Sensirion SHT40 I2C,Sensore Temp/Hum +-0.2C indirizzo 0x44 su bus I2C condiviso (GPIO15/16),Modulo Breakout 4-pin,SHT40 Breakout,Modulo Pronto,Cavetto I2C 4-pin,1,"€3,50","€3,50","€7,00",Amazon / AliExpress,Montato in camera ventilata isolata nel case 3D
-SUBTOTALE MODULI PRONTI (AMAZON / BREAKOUT),,,,,,,,2,,"€31,50","€63,00",,"2 moduli pronti all-in-one ad alta integrazione (display touch 4.0"" + sensore T/H)"
-PS1,Power 230V,Mean Well IRM-05-5,AC/DC 85-264VAC -> 5V 1A Classe II,THT PCB,IRM-05-5,THT PCB,Mano (THT),1,"€7,00","€7,00","€14,00",https://www.tme.eu/en/details/irm-05-5/pcb-ac-dc-converters/mean-well/,Certificato UL/CE; 45.7x25.4x21.5mm
-"F1,RV1",Sicurezza 230V,Fusibile T1A 250V + MOV 07D471K,Fusibile ritardato + Varistore 275VAC,THT radiale,T1A / 07D471K,THT PCB,Mano (THT),1,"€1,00","€1,00","€2,00",TME / Mouser / Amazon,Obbligatori a monte di IRM-05-5
-K1,Relè Caldaia,Omron/Aratas G5LE-1 5VDC,Relè 5V SPDT 10A contatto pulito,THT,G5LE-1-DC5,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",https://www.tme.eu/it/details/g5le-1-5/rele-elettromagnetici-miniaturizzati/aratas-formerly-omron-components/g5le-1-5vdc/,Contatto pulito NO/COM per caldaia Baxi
-PS2,OpenTherm 24V,DC-DC Isolato B0524S-1WR3,5V->24V 1W isolato 1.5kV,THT SIP-4,B0524S-1WR3,THT PCB,Mano (THT),1,"€3,50","€3,50","€7,00",https://www.lcsc.com/product-detail/C7500908.html,Opzionale all'inizio; saldare per attivare OpenTherm
-"U1,U2",OpenTherm,2x Optoisolatore PC817C,Isolamento RX/TX caldaia Baxi,DIP-4 THT,PC817C DIP-4,THT PCB,Mano (THT),2,"€0,25","€0,50","€1,00",TME / Amazon,Versione DIP-4 facile da saldare a mano
-Q1-Q3,Driver & OT,Transistor 2N7000 + 2N3904 + 2N3906,MOSFET driver relè + stadio corrente OpenTherm,TO-92 THT,2N7000 / 2N3904 / 2N3906,THT PCB,Mano (THT),3,"€0,15","€0,45","€0,90",TME / Amazon,Valori esatti da schema OT-Thing
-D1-D3,Protezione,Diodi 1N5819 (Schottky) + 1N4148,Anti-backfeed 5V verso Freenove + flyback relè,DO-41 / DO-35 THT,1N5819 / 1N4148,THT PCB,Mano (THT),3,"€0,10","€0,30","€0,60",TME / Amazon,1N5819 protegge USB-C del Freenove
-R_C_THT,Passivi,Kit Resistenze 1/4W + Condensatori THT,"Pull-down relè, resistenze OpenTherm, condensatori filtro",THT assiale/radiale,Vari THT,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",Kit / Amazon,Tutti passivi standard THT
-J1-J3,Morsettiere,3x Morsettiera a vite 2 poli 5.08mm,"230V_IN, RELAY_NO_COM, OT_BUS",THT 5.08mm,KF301-2P,THT PCB,Mano (THT),3,"€0,50","€1,50","€3,00",Amazon / TME,Lato posteriore verso foro muro
-J4,Interconnessione,Header 2.54mm / JST-GH o XH,"Collegamento 5V, GND, RELAY, OT_IN, OT_OUT verso Freenove",THT,Pin Header 2.54mm,THT PCB,Mano (THT),1,"€0,50","€0,50","€1,00",Amazon / Kit,Usa cavetti inclusi col Freenove o Dupont/JST
-MECH1,Meccanica,Viti e Inserti termici M2.5 / M3,"Fissaggio Freenove, PCB posteriore e case 3D PETG/ASA",Vari,Kit M2.5/M3,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",Amazon / Ferramenta,Per chiusura guscio SolidCraft
-SUBTOTALE COMPONENTI THT (PCB POSTERIORE SALDATURA A MANO),,,,,,,,18,,"€19,25","€38,50",,11 codici THT da assemblare manualmente su circuito stampato posteriore
-TOTALE COMPLESSIVO DISTINTA BASE (BOM),,,,,,,,20,,"€50,75","€101,50",,Totale moduli e componenti per 1 termostato (K20) e 2 termostati (L20)
+MOD1,Core + Display,"Freenove ESP32-S3 CYD 4.0""","4.0"" IPS 320x480 ST7796 + Touch FT6336 + ESP32-S3 16MB/8MB PSRAM + USB-C + Audio",Modulo All-in-One,FNK0104S,Modulo Pronto,Nessuna,1,"€28,00","€28,00","€56,00",Amazon.it / https://github.com/Freenove/Freenove_ESP32_S3_Display,"Verificare ESP32-S3 capacitivo. Prese 1.25 mm: P2 (5V/GND), P3 (GPIO2/14/21), P4 (I2C)"
+MOD2,Sensore T/U,Modulo SHT41 I2C (Ulegqin),"SHT41 0x44, 25.4x17.8 mm, 4 fori 12.7x20.32, 6 pin 2.54 + 2 prese 1.25 a 4 poli",Modulo,SHT41 - ASIN B0HJVTSD1M,Modulo Pronto,4 viti M2.5,1,"€3,50","€3,50","€7,00",Amazon.it (B0HJVTSD1M),"Cavo NON incluso (vedi HAR1). Dal P4 arrivano 3.3 V: entrare su VIN, non sul pad 3V3 che è l'uscita del regolatore. Header 2.54 in confezione"
+SUBTOTALE MODULI PRONTI (DISPLAY + SENSORE),,,,,,,,2,,"€31,50","€63,00",,2 codici
+PS1,Power 230V,Mean Well IRM-05-5,"AC/DC 85-264VAC -> 5V 1A Classe II, 45.7x25.4x21.5",THT modulo,IRM-05-5,THT PCB,Mano (THT),1,"€7,00","€7,00","€14,00",https://www.tme.eu/it/details/irm-05-5/,Certificato UL/CE
+F1,Sicurezza 230V,Portafusibile TR5 per PCB,"Littelfuse 560/460, 2 pin, per fusibile TR5",THT,560,THT PCB,Mano (THT),1,"€1,00","€1,00","€2,00",TME / Mouser,Serve il PORTAFUSIBILE: il fusibile da solo non ha dove andare
+F1,Sicurezza 230V,Fusibile TR5 T1A 250V ritardato,"TR5 radiale 8.5x8 mm, 250 V",TR5,T1A 250V,THT PCB,Mano (THT),1,"€0,80","€0,80","€1,60",TME / Amazon,"Ritardato (T), obbligatorio a monte di PS1"
+RV1,Sicurezza 230V,Varistore 07D471K,"275 VAC, disco 7 mm",THT radiale,07D471K,THT PCB,Mano (THT),1,"€0,50","€0,50","€1,00",TME / Amazon,In parallelo L-N dopo F1
+K1,Relè Caldaia,Omron/Aratas G5LE-1-DC5,"SPDT 10 A, bobina 5 V, contatto pulito NO/COM",THT,G5LE-1-DC5,THT PCB,Mano (THT),1,"€1,50","€1,50","€3,00",https://www.tme.eu/it/details/g5le-1-5/,K1.4 (NC) non collegato
+"U1,U2",OpenTherm,Optoisolatore PC817C (2 pz),"DIP-4, CTR 200-400%",DIP-4 THT,PC817C,THT PCB,Mano (THT),2,"€0,30","€0,60","€1,20",TME / Amazon,"U1 = TX shunt, U2 = RX a soglia di corrente"
+Q1,Driver relè,MOSFET 2N7000,"TO-92, E-B-C",TO-92,2N7000,THT PCB,Mano (THT),1,"€0,40","€0,40","€0,80",TME / Amazon,Pilota la bobina di K1
+Q2,OT TX,PNP 2N3906,"TO-92, E-B-C",TO-92,2N3906,THT PCB,Mano (THT),1,"€0,30","€0,30","€0,60",TME / Amazon,Shunt di tensione sul bus OpenTherm
+Q3,Ricambio,NPN 2N3904,"TO-92, E-B-C",TO-92,2N3904,THT PCB,NON montato,1,"€0,15","€0,15","€0,30",TME / Amazon,Ricambio: lo stadio validato non usa NPN. Non sostituire con BC547 (C-B-E)
+D1,Protezione,Schottky 1N5819,"40 V 1 A, anti-backfeed USB-C",DO-41,1N5819,THT PCB,Mano (THT),1,"€0,30","€0,30","€0,60",TME / Amazon,In serie sul 5V verso J4.1
+D2-D6,OpenTherm,Diodi 1N4148 (5 pz),100 V 200 mA: ponte d'ingresso + flyback relè,DO-35,1N4148,THT PCB,Mano (THT),5,"€0,10","€0,50","€1,00",TME / Amazon,"4 nel ponte di polarità, 1 su K1"
+D7,OpenTherm,Zener 15 V 0.5 W,Riferimento di tensione TX,DO-35,15 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,Osservare la polarità (anodo a OT_NEG)
+D8,OpenTherm,Zener 4.3 V 0.5 W,Riferimento di soglia RX,DO-35,4.3 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,
+D9,OpenTherm,Zener 4.7 V 0.5 W,Protezione del collettore TX,DO-35,4.7 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,
+R1,Passivi,10 k 1/4 W,Pull-down del gate di Q1,Assiale,10k,THT PCB,Mano (THT),1,"€0,05","€0,05","€0,10",Kit / Amazon,
+"R3,R5",Passivi,330 R 1/4 W (2 pz),LED di U1 e drain di Q2,Assiale,330R,THT PCB,Mano (THT),2,"€0,05","€0,10","€0,20",Kit / Amazon,
+R6,Passivi,220 R 1/4 W,Sensore di corrente RX,Assiale,220R,THT PCB,Mano (THT),1,"€0,05","€0,05","€0,10",Kit / Amazon,
+R7,Passivi,100 R 1/4 W,Shunt del sensore RX,Assiale,100R,THT PCB,Mano (THT),1,"€0,05","€0,05","€0,10",Kit / Amazon,
+C1,Passivi,Elettrolitico 100 uF 16 V,Filtro sul 5V grezzo,Radiale 5 mm,100uF 16V,THT PCB,Mano (THT),1,"€0,20","€0,20","€0,40",Kit / Amazon,
+C2,Passivi,Ceramico 100 nF 50 V,Filtro sul 5V dopo D1,Disco 5 mm,100nF,THT PCB,Mano (THT),1,"€0,10","€0,10","€0,20",Kit / Amazon,
+J1-J3,Morsettiere,CUI TB007-508-02 (3 pz),"230V_IN / RELAY_NO_COM / OT_BUS, 2 poli 5.08 mm orizzontale",THT 5.08 mm,TB007-508-02,THT PCB,Mano (THT),3,"€0,80","€2,40","€4,80",TME / Mouser / Amazon,"Footprint TB007 (corpo 10.8x10.2, filo dal lato alto): le KF301 non combaciano"
+J4,Interconnessione,Header maschio 1x6 2.54,"5V, GND, RELAY_CTRL, OT_IN, OT_OUT, GND",THT 2.54,PinHeader 1x6,THT PCB,Mano (THT),1,"€0,20","€0,20","€0,40",Amazon / Kit,Verso il display: vedi HAR1/HAR2
+PS2,OpenTherm 24V,DC-DC isolato B0524S-1WR3,"5V -> 24V 1 W isolato, SIP-4",SIP-4,B0524S-1WR3,THT PCB,NON montato,0,"€3,50","€0,00","€0,00",https://www.lcsc.com/product-detail/C7500908.html,"Non previsto in rev A: l'OpenTherm è alimentato dalla caldaia, in banco da un 24 V esterno"
+"SUBTOTALE COMPONENTI THT (PCB POSTERIORE, SALDATURA A MANO)",,,,,,,,23,,"€16,65","€33,30",,23 codici
+HAR1,Cablaggi,Cavetti 1.25 mm 4 poli (5 pz),"PicoBlade/JST-GH, 20 cm, connettore a entrambe le estremità",Cavo,1.25 mm 4P,Cavo,-,5,"€1,00","€5,00","€10,00",Amazon / AliExpress,"P2, P3 e P4 sul display. Un capo si taglia per arrivare a J4; verificare il tipo di ghiera (PicoBlade/GH)"
+HAR2,Cablaggi,Dupont femmina 2.54 + terminali,"1x6 e 1x4, con crimpatrice o già crimpati",Kit,Dupont 2.54,Cavo,-,1,"€2,00","€2,00","€4,00",Amazon,"Per J4 (6 vie) e per l'header 2.54 del sensore, lato opposto dei cavetti 1.25"
+WIRE,Cablaggi,Cavo 230 V 0.75-1.5 mm²,"3 colori, 1 m ciascuno (marrone/blu/giallo-verde)",Cavo,H05V-K / FROR,Cavo,-,1,"€3,00","€3,00","€6,00",Ferramenta / Amazon,"L, N, terra + relè + 2 fili OT. Spellare 7 mm per le morsettiere TB007"
+SUBTOTALE CABLAGGI E CONNETTORI,,,,,,,,3,,"€10,00","€20,00",,3 codici
+MECH1,Viteria,M2.5 x 8 testa a bottone (3 pz),"Acciaio o A2, brugola o taglio",M2.5,ISO 7380,Ferramenta,-,3,"€0,30","€0,90","€1,80",Amazon / Ferramenta,PCB portante -> distanziali sulla piastra
+MECH2,Viteria,M3 x 10 autofilettante (4 pz),"Testa piana, per plastica",M3,Autofilettante,Ferramenta,-,4,"€0,10","€0,40","€0,80",Amazon / Ferramenta,Display -> collari del guscio (stringere piano)
+MECH3,Viteria,M3 x 8-10 brugola piana ISO 10642 (4 pz),Testa svasata 90°,M3,ISO 10642,Ferramenta,-,4,"€0,15","€0,60","€1,20",Amazon / Ferramenta,"Chiusura guscio, 2 per lato, verso la piastra"
+MECH4,Viteria,M4 x 40 svasata + tasselli (4+4),"Testa svasata, tassello 6-8 mm",M4,ISO 10642,Ferramenta,-,4,"€0,40","€1,60","€3,20",Ferramenta,Piastra -> muro
+MECH5,Viteria,M2.5 x 6 autofilettante (4 pz),"Testa piana, per plastica",M2.5,Autofilettante,Ferramenta,-,4,"€0,10","€0,40","€0,80",Amazon / Ferramenta,Modulo SHT41 -> 4 boss nella camera
+SUBTOTALE VITERIA E FISSAGGI,,,,,,,,5,,"€3,90","€7,80",,5 codici
+,,,,,,,,,,,,,
+TOTALE COMPLESSIVO (1 termostato / 2 termostati),,,,,,,,33,,"€62,05","€124,10",,"Prezzi indicativi IVA incl. La viteria è prezzata al pezzo: in pratica conviene un kit assortito M2-M4 (~€10). Verificare i prezzi all'ordine"
