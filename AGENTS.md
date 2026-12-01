@@ -96,3 +96,14 @@ kicad-cli pcb drc --exit-code-violations hardware/kicad/carrier_pcb.kicad_pcb
 # 3. Export 3D STEP model of the rear carrier PCB for SolidCraft Z-stack & enclosure fit verification
 kicad-cli pcb export step --subst-models -o mechanical/solidcraft/carrier_pcb.step hardware/kicad/carrier_pcb.kicad_pcb
 ```
+
+## 6. Repository & Commit Conventions
+
+- Public remote: `origin` → `github.com/pigifed/opentherm-cyd-thermostat`, branch `main`.
+- Commits are authored and committed by the maintainer
+  (`Pierluigi Federici <pigifed@gmail.com>`).
+- Never use `@users.noreply.github.com` addresses for agent attribution: GitHub resolves
+  the local part to a real account and lists that person as a contributor. The only
+  permitted agent trailer is `Co-authored-by: Hoid <hoid@opencode.dev>` (unlinked).
+- History rewrites on the published branch are pushed with `git push --force-with-lease`;
+  never force-push a branch others may have based work on.
