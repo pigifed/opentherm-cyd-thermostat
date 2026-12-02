@@ -1,0 +1,90 @@
+* ---------------------------------------------------------------------------
+* OpenTherm master stage of the rear carrier PCB - design check.
+*
+* Connectivity and values come from hardware/kicad/carrier_pcb.kicad_sch
+* (kicad-cli sch export netlist --format kicadxml, summarised in
+* docs/REFERENCE_ANALYSIS.md 5.2).  KiCad's own simulator cannot run this
+* headless - the symbols carry no Sim.* fields and kicad-cli has no simulate
+* subcommand - so the deck is assembled here from that connectivity.
+*
+*   boiler -> D3/D4 -> OT_POS -> Q2 -> OT_COLL -> R6 -> OT_SENSE -> R7||U2 -> OT_NEG -> D5/D6 -> boiler
+*   Q2 base: pulled to OT_POS by R5, clamped by D7 (15 V) to OT_NEG
+*   U1 (TX opto): LED from OT_OUT through R3; its transistor sinks the base towards
+*                 OT_TX_REF, which D8 (4.3 V) holds above OT_NEG
+*   U2 (RX opto): LED across R7 (100R); threshold ~ Vf(LED)/100R
+*
+* Optocouplers are modelled as an LED + sense resistor + NPN whose base current
+* is 1 % of the LED current (CTR ~ 1, the low end of PC817C).  Boiler = 2-state
+* current source, 5..9 mA (Ilow) / 17..23 mA (Ihigh), per OpenTherm v2.2.
+* ---------------------------------------------------------------------------
+.title OT master - carrier_pcb rev B
+.param IBOIL=20m
+
+* --- boiler + input polarity bridge ---------------------------------------
+Ib   TB TA DC {IBOIL}
+D3   TA OT_POS D4148
+D4   TB OT_POS D4148
+D5   OT_NEG TA D4148
+D6   OT_NEG TB D4148
+
+* --- voltage shunt (TX) ---------------------------------------------------
+Q2   OT_COLL OT_BASE OT_POS Q3906
+R5   OT_POS OT_BASE 330
+D7   OT_NEG OT_BASE DZ15
+
+* --- opto U1: LED on OT_OUT, transistor sinks the base --------------------
+R3   OUT OT_TXLED 330
+D1u  OT_TXLED n_led LEDOP
+Rled n_led GND 1
+Qp1  OT_BASE n_b1 OT_TXREF QNPN
+G1   OT_TXREF n_b1 n_led GND 0.01
+Rb1  n_b1 OT_TXREF 1G
+D8   OT_NEG OT_TXREF DZ43
+
+* --- current sense + opto U2 ----------------------------------------------
+R6   OT_COLL OT_SENSE 220
+R7   OT_SENSE OT_NEG 100
+D9   OT_NEG OT_COLL DZ47
+D2u  OT_SENSE n_rx LEDOP
+Rrx  n_rx OT_NEG 1
+Qp2  OT_IN n_b2 GND QNPN
+G2   GND n_b2 n_rx GND 0.01
+Rb2  n_b2 GND 1G
+V33  3V3 GND 3.3
+Rpu  3V3 OT_IN 45k
+
+* --- logic side and isolation reference ------------------------------------
+Vout OUT GND DC 3.3 PULSE(0 3.3 2m 1u 1u 0.5m 1m)
+Rleak OT_NEG GND 1G
+
+* --- models ---------------------------------------------------------------
+.model D4148  D(Is=2.682n N=1.836 Rs=0.5664 Ikf=44.17m Xti=3 Eg=1.11 Cjo=4p M=0.333 Vj=0.5 Fc=0.5 Bv=100 Ibv=100u Tt=11.54n)
+.model LEDOP  D(Is=1e-14 N=1.6 Rs=6 Cjo=6p)
+.model DZ15   D(Is=1e-14 N=1.2 Rs=6 BV=15 IBV=1m)
+.model DZ43   D(Is=1e-14 N=1.2 Rs=6 BV=4.3 IBV=1m)
+.model DZ47   D(Is=1e-14 N=1.2 Rs=6 BV=4.7 IBV=1m)
+.model Q3906  PNP(Is=1e-14 Bf=180 Vaf=50 Rb=10 Cjc=4.5p Cje=10p Tf=400n)
+.model QNPN   NPN(Is=1e-14 Xti=3 Eg=1.11 Vaf=50 Bf=100 Ne=1.5 Ise=1e-14 Ikf=10m Xtb=1.5 Br=1 Nc=2 Isc=0 Cjc=2p Mjc=0.4 Vjc=0.6 Fc=0.5 Cje=4p Mje=0.4 Vje=0.6 Tr=50n Tf=300n)
+
+.options reltol=1e-4 gmin=1e-11 method=gear maxord=2 trtol=7 itl4=50 cshunt=1e-13
+
+.control
+* A) idle / receive: OT_OUT HIGH -> shunt on, D7 inactive, Vlow on the bus.
+alter Vout = 3.3
+dc Ib 2m 25m 0.5m
+let vbus = v(TA)-v(TB)
+let irx  = v(n_rx)-v(ot_neg)
+wrdata idle.dat vbus irx
+* B) transmit mark: OT_OUT LOW -> shunt released, D7 sets Vhigh.
+alter Vout = 0
+dc Ib 2m 25m 0.5m
+let vbus = v(TA)-v(TB)
+let itx  = v(n_led)-0
+wrdata mark.dat vbus itx
+* C) transient: boiler at Ihigh, OT_OUT keyed at 1 kHz (1 ms bit period)
+alter Ib = 20m
+tran 0.5u 3.2m
+let vbus = v(TA)-v(TB)
+wrdata tran.dat vbus
+.endc
+.end

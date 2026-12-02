@@ -54,3 +54,6 @@ __pycache__/
 # KiCad MCP / tooling artefacts
 hardware/kicad/.kicad-mcp/
 hardware/kicad/output/
+
+# ngspice output of hardware/kicad/sim
+hardware/kicad/sim/*.dat

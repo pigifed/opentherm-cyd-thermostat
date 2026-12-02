@@ -329,6 +329,14 @@ selectable resistor that emulates the boiler's two current states: **`4k7` ≈ 5
 **`1k2` ≈ 20 mA** (active). Connect across `J3` (`OT_BUS`); polarity is irrelevant thanks to the
 bridge.
 
+> The same quantities are already checked in SPICE before soldering:
+> `hardware/kicad/sim/` runs the shunt, both optocouplers and the sense chain against a
+> 5–23 mA boiler emulator and compares the levels with the v2.2 limits
+> (`ngspice -b opentherm_master.cir && python3 check.py`). Simulated:
+> Vlow 6.54–6.63 V (≤ 7), Vhigh 17.32–17.38 V (15–18), RX threshold 13.8 mA (11.5–14.5),
+> keying edges 0.7–0.8 µs. Vhigh and Vlow are within ~0.6 V of their limits — see the
+> margins section of that README before choosing the zener tolerance.
+
 1. **Isolation, power off (must read OL, > 10 MΩ).**
    - `J1` (`230V_IN`, L and N) ↔ `GND`.
    - `J2` (`RELAY_NO_COM`, both pins) ↔ `GND`.

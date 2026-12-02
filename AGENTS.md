@@ -97,6 +97,11 @@ kicad-cli pcb drc --exit-code-violations hardware/kicad/carrier_pcb.kicad_pcb
 kicad-cli pcb export step --subst-models -o mechanical/solidcraft/carrier_pcb.step hardware/kicad/carrier_pcb.kicad_pcb
 ```
 
+```bash
+# 4. OpenTherm analog stage against the v2.2 limits (ngspice; see hardware/kicad/sim/README.md)
+cd hardware/kicad/sim && ngspice -b opentherm_master.cir >/dev/null && python3 check.py
+```
+
 ## 6. Repository & Commit Conventions
 
 - Public remote: `origin` → `github.com/pigifed/opentherm-cyd-thermostat`, branch `main`.
