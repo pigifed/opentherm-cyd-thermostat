@@ -16,9 +16,9 @@ Q2,OT TX,PNP 2N3906,"TO-92, E-B-C",TO-92,2N3906,THT PCB,Mano (THT),1,"€0,30","
 Q3,Ricambio,NPN 2N3904,"TO-92, E-B-C",TO-92,2N3904,THT PCB,NON montato,1,"€0,15","€0,15","€0,30",TME / Amazon,Ricambio: lo stadio validato non usa NPN. Non sostituire con BC547 (C-B-E)
 D1,Protezione,Schottky 1N5819,"40 V 1 A, anti-backfeed USB-C",DO-41,1N5819,THT PCB,Mano (THT),1,"€0,30","€0,30","€0,60",TME / Amazon,In serie sul 5V verso J4.1
 D2-D6,OpenTherm,Diodi 1N4148 (5 pz),100 V 200 mA: ponte d'ingresso + flyback relè,DO-35,1N4148,THT PCB,Mano (THT),5,"€0,10","€0,50","€1,00",TME / Amazon,"4 nel ponte di polarità, 1 su K1"
-D7,OpenTherm,Zener 15 V 0.5 W,Riferimento di tensione TX,DO-35,15 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,Osservare la polarità (anodo a OT_NEG)
-D8,OpenTherm,Zener 4.3 V 0.5 W,Riferimento di soglia RX,DO-35,4.3 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,
-D9,OpenTherm,Zener 4.7 V 0.5 W,Protezione del collettore TX,DO-35,4.7 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,
+D7,OpenTherm,Zener 15 V 0.5 W 1% (BZX55B15),Riferimento di tensione TX,DO-35,15 V 1% BZX55B15,THT PCB,Mano (THT),1,"€0,20","€0,20","€0,40",TME / Mouser,1% obbligatorio: con ±5% Vhigh esce dal limite 18 V (sim: 18.1 V). Anodo a OT_NEG
+D8,OpenTherm,Zener 4.3 V 0.5 W 1% (BZX55B4V3),Riferimento di soglia RX,DO-35,4.3 V 1% BZX55B4V3,THT PCB,Mano (THT),1,"€0,20","€0,20","€0,40",TME / Mouser,1%: fissa Vlow; con +5% si arriva a 7.0 V (limite). Anodo a OT_NEG
+D9,OpenTherm,Zener 4.7 V 0.5 W,Protezione del collettore TX,DO-35,4.7 V 0.5 W,THT PCB,Mano (THT),1,"€0,15","€0,15","€0,30",TME / Amazon,Valore non critico: 5% basta
 R1,Passivi,10 k 1/4 W,Pull-down del gate di Q1,Assiale,10k,THT PCB,Mano (THT),1,"€0,05","€0,05","€0,10",Kit / Amazon,
 "R3,R5",Passivi,330 R 1/4 W (2 pz),LED di U1 e drain di Q2,Assiale,330R,THT PCB,Mano (THT),2,"€0,05","€0,10","€0,20",Kit / Amazon,
 R6,Passivi,220 R 1/4 W,Sensore di corrente RX,Assiale,220R,THT PCB,Mano (THT),1,"€0,05","€0,05","€0,10",Kit / Amazon,
@@ -28,7 +28,7 @@ C2,Passivi,Ceramico 100 nF 50 V,Filtro sul 5V dopo D1,Disco 5 mm,100nF,THT PCB,M
 J1-J3,Morsettiere,CUI TB007-508-02 (3 pz),"230V_IN / RELAY_NO_COM / OT_BUS, 2 poli 5.08 mm orizzontale",THT 5.08 mm,TB007-508-02,THT PCB,Mano (THT),3,"€0,80","€2,40","€4,80",TME / Mouser / Amazon,"Footprint TB007 (corpo 10.8x10.2, filo dal lato alto): le KF301 non combaciano"
 J4,Interconnessione,Header maschio 1x6 2.54,"5V, GND, RELAY_CTRL, OT_IN, OT_OUT, GND",THT 2.54,PinHeader 1x6,THT PCB,Mano (THT),1,"€0,20","€0,20","€0,40",Amazon / Kit,Verso il display: vedi HAR1/HAR2
 PS2,OpenTherm 24V,DC-DC isolato B0524S-1WR3,"5V -> 24V 1 W isolato, SIP-4",SIP-4,B0524S-1WR3,THT PCB,NON montato,0,"€3,50","€0,00","€0,00",https://www.lcsc.com/product-detail/C7500908.html,"Non previsto in rev A: l'OpenTherm è alimentato dalla caldaia, in banco da un 24 V esterno"
-"SUBTOTALE COMPONENTI THT (PCB POSTERIORE, SALDATURA A MANO)",,,,,,,,23,,"€16,65","€33,30",,23 codici
+"SUBTOTALE COMPONENTI THT (PCB POSTERIORE, SALDATURA A MANO)",,,,,,,,23,,"€16,75","€33,50",,23 codici
 HAR1,Cablaggi,Cavetti 1.25 mm 4 poli (5 pz),"PicoBlade/JST-GH, 20 cm, connettore a entrambe le estremità",Cavo,1.25 mm 4P,Cavo,-,5,"€1,00","€5,00","€10,00",Amazon / AliExpress,"P2, P3 e P4 sul display. Un capo si taglia per arrivare a J4; verificare il tipo di ghiera (PicoBlade/GH)"
 HAR2,Cablaggi,Dupont femmina 2.54 + terminali,"1x6 e 1x4, con crimpatrice o già crimpati",Kit,Dupont 2.54,Cavo,-,1,"€2,00","€2,00","€4,00",Amazon,"Per J4 (6 vie) e per l'header 2.54 del sensore, lato opposto dei cavetti 1.25"
 WIRE,Cablaggi,Cavo 230 V 0.75-1.5 mm²,"3 colori, 1 m ciascuno (marrone/blu/giallo-verde)",Cavo,H05V-K / FROR,Cavo,-,1,"€3,00","€3,00","€6,00",Ferramenta / Amazon,"L, N, terra + relè + 2 fili OT. Spellare 7 mm per le morsettiere TB007"
@@ -40,4 +40,4 @@ MECH4,Viteria,M4 x 40 svasata + tasselli (4+4),"Testa svasata, tassello 6-8 mm",
 MECH5,Viteria,M2.5 x 6 autofilettante (4 pz),"Testa piana, per plastica",M2.5,Autofilettante,Ferramenta,-,4,"€0,10","€0,40","€0,80",Amazon / Ferramenta,Modulo SHT41 -> 4 boss nella camera
 SUBTOTALE VITERIA E FISSAGGI,,,,,,,,5,,"€3,90","€7,80",,5 codici
 ,,,,,,,,,,,,,
-TOTALE COMPLESSIVO (1 termostato / 2 termostati),,,,,,,,33,,"€62,05","€124,10",,"Prezzi indicativi IVA incl. La viteria è prezzata al pezzo: in pratica conviene un kit assortito M2-M4 (~€10). Verificare i prezzi all'ordine"
+TOTALE COMPLESSIVO (1 termostato / 2 termostati),,,,,,,,33,,"€62,15","€124,30",,Prezzi indicativi IVA incl. La viteria è prezzata al pezzo: in pratica conviene un kit assortito M2-M4 (~€10). Verificare i prezzi all'ordine
